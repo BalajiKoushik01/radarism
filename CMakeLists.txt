@@ -96,3 +96,5 @@ foreach(tool radar_cpi radar_mc radar_awg)
     install(TARGETS ${tool} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
   endif()
 endforeach()
+
+include(analyzer/sigan.cmake)

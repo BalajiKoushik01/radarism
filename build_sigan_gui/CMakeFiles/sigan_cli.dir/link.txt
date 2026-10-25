@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/sigan_cli.dir/sigan_cli_autogen/mocs_compilation.cpp.o CMakeFiles/sigan_cli.dir/apps/sigan_cli.cpp.o -o sigan_cli  /usr/lib64/libfftw3f.so /usr/lib64/libvolk.so.3.1.2 -ldl -lm /usr/lib64/libfftw3f_threads.so /usr/lib64/libhdf5.so
