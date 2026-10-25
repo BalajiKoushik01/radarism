@@ -1,147 +1,52 @@
--- The CXX compiler identification is GNU 11.5.0
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /usr/bin/c++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Found PkgConfig: /usr/bin/pkg-config (found version "1.7.3")
--- Checking for module 'fftw3f'
---   Found fftw3f, version 3.3.8
--- Found HDF5: /usr/lib64/libhdf5.so (found version "1.12.1") found components: C
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
--- Found Threads: TRUE
 -- FFTW threads: enabled (/usr/lib64/libfftw3f_threads.so)
--- Found GTest: /usr/lib64/cmake/GTest/GTestConfig.cmake (found version "1.11.0")
--- Performing Test HAVE_STDATOMIC
--- Performing Test HAVE_STDATOMIC - Success
--- Found WrapAtomic: TRUE
--- Found OpenGL: /usr/lib64/libOpenGL.so
--- Found WrapOpenGL: TRUE
--- Found XKB: /usr/lib64/libxkbcommon.so (found suitable version "1.0.3", minimum required is "0.5.0")
--- Found WrapVulkanHeaders: /usr/include
--- Configuring done (3.0s)
+-- Configuring done (0.6s)
 -- Generating done (0.1s)
 -- Build files have been written to: /home/balaji/radarsim/build_sigan_gui
-[  1%] Building CXX object CMakeFiles/radar_cli.dir/apps/radar_cli.cpp.o
-[  2%] Building CXX object CMakeFiles/radar_mc.dir/apps/radar_mc.cpp.o
-[  6%] Building CXX object CMakeFiles/test_smoke.dir/tests/test_smoke.cpp.o
-[  6%] Building CXX object CMakeFiles/radar_cpi.dir/apps/radar_cpi.cpp.o
-[  6%] Building CXX object CMakeFiles/test_spectral.dir/tests/test_spectral.cpp.o
-[  7%] Building CXX object CMakeFiles/test_channel.dir/tests/test_channel.cpp.o
-[  8%] Building CXX object CMakeFiles/test_waveforms.dir/tests/test_waveforms.cpp.o
-[ 10%] Building CXX object CMakeFiles/test_detection.dir/tests/test_detection.cpp.o
-[ 11%] Building CXX object CMakeFiles/test_pipeline.dir/tests/test_pipeline.cpp.o
-[ 12%] Building CXX object CMakeFiles/test_pyramid.dir/tests/test_pyramid.cpp.o
-[ 15%] Building CXX object CMakeFiles/radar_bench.dir/apps/radar_bench.cpp.o
-[ 15%] Building CXX object CMakeFiles/radar_awg.dir/apps/radar_awg.cpp.o
-[ 16%] Linking CXX executable test_smoke
-[ 16%] Built target test_smoke
-[ 17%] Building CXX object CMakeFiles/test_passband.dir/tests/test_passband.cpp.o
-[ 18%] Linking CXX executable test_waveforms
-[ 18%] Built target test_waveforms
-[ 20%] Building CXX object CMakeFiles/test_refine.dir/tests/test_refine.cpp.o
-[ 21%] Linking CXX executable test_channel
-[ 21%] Built target test_channel
-[ 22%] Linking CXX executable radar_bench
-[ 23%] Linking CXX executable test_detection
-[ 25%] Building CXX object CMakeFiles/test_cpi.dir/tests/test_cpi.cpp.o
-[ 25%] Built target radar_bench
+[  3%] Built target test_waveforms
+[  5%] Built target radar_cpi
+[  7%] Built target radar_mc
+[ 10%] Built target radar_bench
+[ 12%] Built target test_smoke
+[ 15%] Built target test_spectral
+[ 17%] Built target radar_cli
+[ 20%] Built target test_channel
+[ 22%] Built target test_pipeline
 [ 25%] Built target test_detection
-[ 26%] Building CXX object CMakeFiles/test_montecarlo.dir/tests/test_montecarlo.cpp.o
-[ 27%] Building CXX object CMakeFiles/test_cfar_neff.dir/tests/test_cfar_neff.cpp.o
-[ 28%] Linking CXX executable test_spectral
-[ 28%] Built target test_spectral
-[ 30%] Building CXX object CMakeFiles/test_awg.dir/tests/test_awg.cpp.o
-[ 31%] Linking CXX executable test_pyramid
-[ 32%] Linking CXX executable radar_cpi
-[ 32%] Built target test_pyramid
-[ 33%] Building CXX object CMakeFiles/test_impairments.dir/tests/test_impairments.cpp.o
-[ 35%] Linking CXX executable radar_mc
-[ 36%] Linking CXX executable radar_awg
-[ 36%] Built target radar_cpi
-[ 37%] Building CXX object CMakeFiles/test_targets.dir/tests/test_targets.cpp.o
-[ 37%] Built target radar_mc
-[ 37%] Built target radar_awg
-[ 38%] Building CXX object CMakeFiles/test_cpi_refine.dir/tests/test_cpi_refine.cpp.o
-[ 40%] Building CXX object CMakeFiles/test_preset.dir/tests/test_preset.cpp.o
-[ 41%] Linking CXX executable test_passband
-[ 41%] Built target test_passband
-[ 42%] Building CXX object CMakeFiles/test_fft_threads.dir/tests/test_fft_threads.cpp.o
-[ 43%] Linking CXX executable radar_cli
-[ 43%] Built target radar_cli
-[ 45%] Building CXX object CMakeFiles/test_peak_detect.dir/tests/test_peak_detect.cpp.o
-[ 46%] Linking CXX executable test_pipeline
-[ 47%] Linking CXX executable test_fft_threads
-[ 47%] Built target test_fft_threads
-[ 47%] Built target test_pipeline
-[ 47%] Built target radarsim_gui_autogen_timestamp_deps
-[ 47%] Built target gl_smoke_autogen_timestamp_deps
-[ 47%] Built target sigan_cli_autogen_timestamp_deps
-[ 47%] Built target sigan_demo_autogen_timestamp_deps
-[ 47%] Built target test_sigan_autogen_timestamp_deps
-[ 47%] Built target sigan_gui_autogen_timestamp_deps
-[ 48%] Automatic MOC for target radarsim_gui
-[ 50%] Automatic MOC for target gl_smoke
-[ 50%] Built target gl_smoke_autogen
-[ 51%] Automatic MOC for target sigan_cli
-[ 51%] Built target sigan_cli_autogen
-[ 52%] Automatic MOC for target sigan_demo
-[ 52%] Built target sigan_demo_autogen
-[ 53%] Automatic MOC for target test_sigan
-[ 55%] Linking CXX executable test_refine
-[ 55%] Built target test_sigan_autogen
-[ 55%] Built target radarsim_gui_autogen
-[ 56%] Automatic MOC for target sigan_gui
-[ 57%] Building CXX object CMakeFiles/radarsim_gui.dir/radarsim_gui_autogen/mocs_compilation.cpp.o
-[ 57%] Built target test_refine
-[ 58%] Building CXX object CMakeFiles/gl_smoke.dir/gl_smoke_autogen/mocs_compilation.cpp.o
-[ 60%] Building CXX object CMakeFiles/gl_smoke.dir/apps/gl_smoke.cpp.o
-[ 60%] Built target sigan_gui_autogen
-[ 61%] Building CXX object CMakeFiles/sigan_cli.dir/sigan_cli_autogen/mocs_compilation.cpp.o
-[ 62%] Building CXX object CMakeFiles/sigan_cli.dir/apps/sigan_cli.cpp.o
-[ 63%] Linking CXX executable test_awg
-[ 63%] Built target test_awg
-[ 65%] Building CXX object CMakeFiles/sigan_demo.dir/sigan_demo_autogen/mocs_compilation.cpp.o
-[ 66%] Building CXX object CMakeFiles/sigan_demo.dir/apps/sigan_demo.cpp.o
-[ 67%] Linking CXX executable test_cpi
-[ 68%] Linking CXX executable test_montecarlo
-[ 70%] Linking CXX executable test_impairments
-[ 70%] Built target test_cpi
-[ 70%] Built target test_montecarlo
-[ 71%] Building CXX object CMakeFiles/test_sigan.dir/test_sigan_autogen/mocs_compilation.cpp.o
-[ 72%] Building CXX object CMakeFiles/sigan_gui.dir/sigan_gui_autogen/mocs_compilation.cpp.o
-[ 73%] Building CXX object CMakeFiles/test_sigan.dir/tests/test_sigan.cpp.o
-[ 73%] Built target test_impairments
-[ 75%] Building CXX object CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o
-[ 76%] Linking CXX executable test_cfar_neff
-[ 76%] Built target test_cfar_neff
-[ 77%] Building CXX object CMakeFiles/sigan_gui.dir/gui_sigan/SigMainWindow.cpp.o
-[ 78%] Linking CXX executable test_peak_detect
-[ 80%] Linking CXX executable test_cpi_refine
-[ 80%] Built target test_peak_detect
-[ 80%] Built target test_cpi_refine
-[ 81%] Building CXX object CMakeFiles/sigan_gui.dir/gui/SeriesPlot.cpp.o
-[ 82%] Building CXX object CMakeFiles/sigan_gui.dir/gui/RdPlot.cpp.o
-[ 83%] Linking CXX executable test_targets
-[ 83%] Built target test_targets
-[ 85%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/main.cpp.o
-[ 86%] Linking CXX executable test_preset
-[ 86%] Built target test_preset
-[ 87%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/MainWindow.cpp.o
-[ 88%] Linking CXX executable gl_smoke
-[ 88%] Built target gl_smoke
-[ 90%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/PlotWidget.cpp.o
-[ 91%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/SeriesPlot.cpp.o
-[ 92%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/SimWorker.cpp.o
-[ 93%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/RdPlot.cpp.o
-[ 95%] Linking CXX executable sigan_demo
-[ 95%] Built target sigan_demo
-[ 96%] Linking CXX executable sigan_cli
-[ 96%] Built target sigan_cli
-[ 97%] Linking CXX executable radarsim_gui
-[ 97%] Built target radarsim_gui
-[ 98%] Linking CXX executable test_sigan
-[ 98%] Built target test_sigan
-[100%] Linking CXX executable sigan_gui
-[100%] Built target sigan_gui
+[ 27%] Built target radar_awg
+[ 30%] Built target test_pyramid
+[ 32%] Built target test_passband
+[ 40%] Built target test_cpi
+[ 40%] Built target test_cfar_neff
+[ 47%] Built target test_montecarlo
+[ 48%] Built target test_impairments
+[ 36%] Built target test_refine
+[ 48%] Built target test_cpi_refine
+[ 50%] Built target test_awg
+[ 53%] Built target test_fft_threads
+[ 55%] Built target test_preset
+[ 57%] Built target test_peak_detect
+[ 60%] Built target test_targets
+[ 60%] Built target radarsim_gui_autogen_timestamp_deps
+[ 60%] Built target sigan_cli_autogen_timestamp_deps
+[ 60%] Built target sigan_demo_autogen_timestamp_deps
+[ 60%] Built target gl_smoke_autogen_timestamp_deps
+[ 60%] Built target test_sigan_autogen_timestamp_deps
+[ 60%] Built target sigan_gui_autogen_timestamp_deps
+[ 61%] Automatic MOC for target sigan_demo
+[ 62%] Automatic MOC for target sigan_cli
+[ 65%] Automatic MOC for target radarsim_gui
+[ 65%] Automatic MOC for target test_sigan
+[ 66%] Automatic MOC for target gl_smoke
+[ 67%] Automatic MOC for target sigan_gui
+[ 67%] Built target sigan_demo_autogen
+[ 67%] Built target test_sigan_autogen
+[ 67%] Built target sigan_cli_autogen
+[ 67%] Built target gl_smoke_autogen
+[ 67%] Built target radarsim_gui_autogen
+[ 67%] Built target sigan_gui_autogen
+[ 71%] Built target sigan_demo
+[ 76%] Built target test_sigan
+[ 78%] Built target sigan_cli
+[ 82%] Built target gl_smoke
+[ 90%] Built target sigan_gui
+[100%] Built target radarsim_gui
