@@ -391,3 +391,44 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FindHDF5.cmake:241 (try_compile)"
+      - "/usr/share/cmake/Modules/FindHDF5.cmake:611 (_HDF5_test_regular_compiler_C)"
+      - "CMakeLists.txt:24 (find_package)"
+    directories:
+      source: "/home/balaji/radarsim/build_sigan_gui/CMakeFiles/CMakeScratch/TryCompile-iVA0ol"
+      binary: "/home/balaji/radarsim/build_sigan_gui/CMakeFiles/CMakeScratch/TryCompile-iVA0ol"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "HDF5_C_COMPILER_NO_INTERROGATE"
+      cached: true
+      stdout: |
+        Change Dir: '/home/balaji/radarsim/build_sigan_gui/CMakeFiles/CMakeScratch/TryCompile-iVA0ol'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_17904/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_17904.dir/build.make CMakeFiles/cmTC_17904.dir/build
+        gmake[1]: Entering directory '/home/balaji/radarsim/build_sigan_gui/CMakeFiles/CMakeScratch/TryCompile-iVA0ol'
+        Building CXX object CMakeFiles/cmTC_17904.dir/cmake_hdf5_test.cxx.o
+        /usr/bin/c++   -std=c++20 -o CMakeFiles/cmTC_17904.dir/cmake_hdf5_test.cxx.o -c /home/balaji/radarsim/build_sigan_gui/CMakeFiles/hdf5/cmake_hdf5_test.cxx
+        Linking CXX executable cmTC_17904
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_17904.dir/link.txt --verbose=1
+        /usr/bin/ld: CMakeFiles/cmTC_17904.dir/cmake_hdf5_test.cxx.o: in function `main':
+        cmake_hdf5_test.cxx:(.text+0x3e): undefined reference to `H5check_version'
+        /usr/bin/ld: cmake_hdf5_test.cxx:(.text+0x43): undefined reference to `H5open'
+        /usr/bin/ld: cmake_hdf5_test.cxx:(.text+0x5c): undefined reference to `H5Fcreate'
+        collect2: error: ld returned 1 exit status
+        /usr/bin/c++ CMakeFiles/cmTC_17904.dir/cmake_hdf5_test.cxx.o -o cmTC_17904
+        gmake[1]: *** [CMakeFiles/cmTC_17904.dir/build.make:102: cmTC_17904] Error 1
+        gmake[1]: Leaving directory '/home/balaji/radarsim/build_sigan_gui/CMakeFiles/CMakeScratch/TryCompile-iVA0ol'
+        gmake: *** [Makefile:134: cmTC_17904/fast] Error 2
+        
+      exitCode: 2
+...
