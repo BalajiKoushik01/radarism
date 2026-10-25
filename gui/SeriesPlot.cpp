@@ -299,6 +299,24 @@ void SeriesPlot::paintGL() {
         p.setBrush(Qt::NoBrush);
     }
 
+    // Vertical markers (peak detections, pulse starts)
+    if (!markers_.empty()) {
+        p.save();
+        p.setClipRect(pr);
+        int level = 0;
+        for (const auto& mk : markers_) {
+            if (mk.first < viewXMin_ || mk.first > viewXMax_) continue;
+            const double x = px(mk.first);
+            p.setPen(QPen(QColor(255, 209, 102, 200), 1.2, Qt::DashLine));
+            p.drawLine(QPointF(x, pr.top()), QPointF(x, pr.bottom()));
+            if (!mk.second.isEmpty()) {
+                p.setPen(QColor(255, 209, 102));
+                p.drawText(QPointF(x + 4, pr.top() + 32 + 14 * (level++ % 4)), mk.second);
+            }
+        }
+        p.restore();
+    }
+
     // Legend
     double lx = pr.right() - 6;
     for (auto it = traces_.rbegin(); it != traces_.rend(); ++it) {

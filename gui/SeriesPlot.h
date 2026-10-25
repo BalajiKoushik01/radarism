@@ -8,6 +8,7 @@
 #include <QPointF>
 #include <QString>
 #include <memory>
+#include <utility>
 #include <vector>
 #include "radar/minmax_pyramid.hpp"
 
@@ -28,6 +29,8 @@ public:
     void setSeries(std::shared_ptr<const void> keepAlive, std::vector<SeriesTrace> traces, double xStart,
                    double dx, double xScale, const QString& xLabel, const QString& yLabel);
     void clearSeries();
+    // Vertical dashed markers at display-unit x positions, each with an optional label (peak detections etc.)
+    void setMarkers(std::vector<std::pair<double, QString>> m) { markers_ = std::move(m); update(); }
 
 protected:
     void initializeGL() override;
@@ -70,4 +73,5 @@ private:
     QOpenGLVertexArrayObject vao_;
     std::vector<std::vector<float>> mn_, mx_;
     std::vector<float> grid_, line_;
+    std::vector<std::pair<double, QString>> markers_;
 };

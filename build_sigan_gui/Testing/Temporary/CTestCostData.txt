@@ -1,0 +1,21 @@
+smoke 1 0.0199955
+waveforms 1 0.0065788
+spectral 1 0.0314581
+channel 1 0.0681004
+detection 1 0.0301532
+pipeline 1 0.119008
+pyramid 1 0.0879631
+passband 1 0.00614326
+refine 1 0.0145769
+cpi 1 0.0415135
+montecarlo 1 0.650502
+cfar_neff 1 0.209022
+awg 1 0.020845
+impairments 1 0.112841
+targets 1 0.0154593
+cpi_refine 1 0.0170227
+preset 1 0.00615164
+fft_threads 1 0.0285946
+peak_detect 1 0.0120084
+sigan 1 0.131946
+---
