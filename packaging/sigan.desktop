@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SigAn
+GenericName=Radar signal analyser
+Comment=Analyse radar captures: peaks, range-Doppler, reports
+Exec=sigan_gui %f
+Icon=sigan
+Terminal=false
+Categories=Science;Engineering;
