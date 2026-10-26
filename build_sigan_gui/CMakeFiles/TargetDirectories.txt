@@ -25,8 +25,10 @@
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/radarsim_gui.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/gl_smoke.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_cli.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_live_cli.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_demo.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_sigan.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_live.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_gui.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/test.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/edit_cache.dir
@@ -41,9 +43,13 @@
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/gl_smoke_autogen.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_cli_autogen_timestamp_deps.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_cli_autogen.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_live_cli_autogen.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_demo_autogen_timestamp_deps.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_demo_autogen.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_sigan_autogen_timestamp_deps.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_sigan_autogen.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_live_autogen_timestamp_deps.dir
+/home/balaji/radarsim/build_sigan_gui/CMakeFiles/test_live_autogen.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_gui_autogen_timestamp_deps.dir
 /home/balaji/radarsim/build_sigan_gui/CMakeFiles/sigan_gui_autogen.dir

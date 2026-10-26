@@ -45,11 +45,12 @@ RdPlot::~RdPlot() {
 }
 
 void RdPlot::setData(radar::CpiResultPtr r, double rangeDb) {
+    const bool had_ = r_ != nullptr;
     r_ = r;
     rangeDb_ = rangeDb;
     selRow_ = -1;
     selCol_ = -1;
-    resetView();
+    if (keepView_ && had_) clampView(); else resetView();
     dirty_ = true;
     update();
 }

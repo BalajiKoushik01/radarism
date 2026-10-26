@@ -523,6 +523,19 @@ sigan_cli/fast:
 .PHONY : sigan_cli/fast
 
 #=============================================================================
+# Target rules for targets named sigan_live_cli
+
+# Build rule for target.
+sigan_live_cli: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sigan_live_cli
+.PHONY : sigan_live_cli
+
+# fast build rule for target.
+sigan_live_cli/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/build
+.PHONY : sigan_live_cli/fast
+
+#=============================================================================
 # Target rules for targets named sigan_demo
 
 # Build rule for target.
@@ -547,6 +560,19 @@ test_sigan: cmake_check_build_system
 test_sigan/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan.dir/build.make CMakeFiles/test_sigan.dir/build
 .PHONY : test_sigan/fast
+
+#=============================================================================
+# Target rules for targets named test_live
+
+# Build rule for target.
+test_live: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_live
+.PHONY : test_live
+
+# fast build rule for target.
+test_live/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/build
+.PHONY : test_live/fast
 
 #=============================================================================
 # Target rules for targets named sigan_gui
@@ -640,6 +666,32 @@ sigan_cli_autogen/fast:
 .PHONY : sigan_cli_autogen/fast
 
 #=============================================================================
+# Target rules for targets named sigan_live_cli_autogen_timestamp_deps
+
+# Build rule for target.
+sigan_live_cli_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sigan_live_cli_autogen_timestamp_deps
+.PHONY : sigan_live_cli_autogen_timestamp_deps
+
+# fast build rule for target.
+sigan_live_cli_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build.make CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build
+.PHONY : sigan_live_cli_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named sigan_live_cli_autogen
+
+# Build rule for target.
+sigan_live_cli_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sigan_live_cli_autogen
+.PHONY : sigan_live_cli_autogen
+
+# fast build rule for target.
+sigan_live_cli_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen.dir/build.make CMakeFiles/sigan_live_cli_autogen.dir/build
+.PHONY : sigan_live_cli_autogen/fast
+
+#=============================================================================
 # Target rules for targets named sigan_demo_autogen_timestamp_deps
 
 # Build rule for target.
@@ -690,6 +742,32 @@ test_sigan_autogen: cmake_check_build_system
 test_sigan_autogen/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan_autogen.dir/build.make CMakeFiles/test_sigan_autogen.dir/build
 .PHONY : test_sigan_autogen/fast
+
+#=============================================================================
+# Target rules for targets named test_live_autogen_timestamp_deps
+
+# Build rule for target.
+test_live_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_live_autogen_timestamp_deps
+.PHONY : test_live_autogen_timestamp_deps
+
+# fast build rule for target.
+test_live_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen_timestamp_deps.dir/build.make CMakeFiles/test_live_autogen_timestamp_deps.dir/build
+.PHONY : test_live_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named test_live_autogen
+
+# Build rule for target.
+test_live_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_live_autogen
+.PHONY : test_live_autogen
+
+# fast build rule for target.
+test_live_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen.dir/build.make CMakeFiles/test_live_autogen.dir/build
+.PHONY : test_live_autogen/fast
 
 #=============================================================================
 # Target rules for targets named sigan_gui_autogen_timestamp_deps
@@ -908,6 +986,30 @@ apps/sigan_demo.s: apps/sigan_demo.cpp.s
 apps/sigan_demo.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_demo.dir/build.make CMakeFiles/sigan_demo.dir/apps/sigan_demo.cpp.s
 .PHONY : apps/sigan_demo.cpp.s
+
+apps/sigan_live_cli.o: apps/sigan_live_cli.cpp.o
+.PHONY : apps/sigan_live_cli.o
+
+# target to build an object file
+apps/sigan_live_cli.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/apps/sigan_live_cli.cpp.o
+.PHONY : apps/sigan_live_cli.cpp.o
+
+apps/sigan_live_cli.i: apps/sigan_live_cli.cpp.i
+.PHONY : apps/sigan_live_cli.i
+
+# target to preprocess a source file
+apps/sigan_live_cli.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/apps/sigan_live_cli.cpp.i
+.PHONY : apps/sigan_live_cli.cpp.i
+
+apps/sigan_live_cli.s: apps/sigan_live_cli.cpp.s
+.PHONY : apps/sigan_live_cli.s
+
+# target to generate assembly for a file
+apps/sigan_live_cli.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/apps/sigan_live_cli.cpp.s
+.PHONY : apps/sigan_live_cli.cpp.s
 
 gl_smoke_autogen/mocs_compilation.o: gl_smoke_autogen/mocs_compilation.cpp.o
 .PHONY : gl_smoke_autogen/mocs_compilation.o
@@ -1227,6 +1329,54 @@ sigan_gui_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_gui.dir/build.make CMakeFiles/sigan_gui.dir/sigan_gui_autogen/mocs_compilation.cpp.s
 .PHONY : sigan_gui_autogen/mocs_compilation.cpp.s
 
+sigan_live_cli_autogen/mocs_compilation.o: sigan_live_cli_autogen/mocs_compilation.cpp.o
+.PHONY : sigan_live_cli_autogen/mocs_compilation.o
+
+# target to build an object file
+sigan_live_cli_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/sigan_live_cli_autogen/mocs_compilation.cpp.o
+.PHONY : sigan_live_cli_autogen/mocs_compilation.cpp.o
+
+sigan_live_cli_autogen/mocs_compilation.i: sigan_live_cli_autogen/mocs_compilation.cpp.i
+.PHONY : sigan_live_cli_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+sigan_live_cli_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/sigan_live_cli_autogen/mocs_compilation.cpp.i
+.PHONY : sigan_live_cli_autogen/mocs_compilation.cpp.i
+
+sigan_live_cli_autogen/mocs_compilation.s: sigan_live_cli_autogen/mocs_compilation.cpp.s
+.PHONY : sigan_live_cli_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+sigan_live_cli_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/sigan_live_cli_autogen/mocs_compilation.cpp.s
+.PHONY : sigan_live_cli_autogen/mocs_compilation.cpp.s
+
+test_live_autogen/mocs_compilation.o: test_live_autogen/mocs_compilation.cpp.o
+.PHONY : test_live_autogen/mocs_compilation.o
+
+# target to build an object file
+test_live_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/test_live_autogen/mocs_compilation.cpp.o
+.PHONY : test_live_autogen/mocs_compilation.cpp.o
+
+test_live_autogen/mocs_compilation.i: test_live_autogen/mocs_compilation.cpp.i
+.PHONY : test_live_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+test_live_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/test_live_autogen/mocs_compilation.cpp.i
+.PHONY : test_live_autogen/mocs_compilation.cpp.i
+
+test_live_autogen/mocs_compilation.s: test_live_autogen/mocs_compilation.cpp.s
+.PHONY : test_live_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+test_live_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/test_live_autogen/mocs_compilation.cpp.s
+.PHONY : test_live_autogen/mocs_compilation.cpp.s
+
 test_sigan_autogen/mocs_compilation.o: test_sigan_autogen/mocs_compilation.cpp.o
 .PHONY : test_sigan_autogen/mocs_compilation.o
 
@@ -1442,6 +1592,30 @@ tests/test_impairments.s: tests/test_impairments.cpp.s
 tests/test_impairments.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_impairments.dir/build.make CMakeFiles/test_impairments.dir/tests/test_impairments.cpp.s
 .PHONY : tests/test_impairments.cpp.s
+
+tests/test_live.o: tests/test_live.cpp.o
+.PHONY : tests/test_live.o
+
+# target to build an object file
+tests/test_live.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/tests/test_live.cpp.o
+.PHONY : tests/test_live.cpp.o
+
+tests/test_live.i: tests/test_live.cpp.i
+.PHONY : tests/test_live.i
+
+# target to preprocess a source file
+tests/test_live.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/tests/test_live.cpp.i
+.PHONY : tests/test_live.cpp.i
+
+tests/test_live.s: tests/test_live.cpp.s
+.PHONY : tests/test_live.s
+
+# target to generate assembly for a file
+tests/test_live.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/tests/test_live.cpp.s
+.PHONY : tests/test_live.cpp.s
 
 tests/test_montecarlo.o: tests/test_montecarlo.cpp.o
 .PHONY : tests/test_montecarlo.o
@@ -1754,6 +1928,10 @@ help:
 	@echo "... sigan_demo_autogen_timestamp_deps"
 	@echo "... sigan_gui_autogen"
 	@echo "... sigan_gui_autogen_timestamp_deps"
+	@echo "... sigan_live_cli_autogen"
+	@echo "... sigan_live_cli_autogen_timestamp_deps"
+	@echo "... test_live_autogen"
+	@echo "... test_live_autogen_timestamp_deps"
 	@echo "... test_sigan_autogen"
 	@echo "... test_sigan_autogen_timestamp_deps"
 	@echo "... gl_smoke"
@@ -1766,6 +1944,7 @@ help:
 	@echo "... sigan_cli"
 	@echo "... sigan_demo"
 	@echo "... sigan_gui"
+	@echo "... sigan_live_cli"
 	@echo "... test_awg"
 	@echo "... test_cfar_neff"
 	@echo "... test_channel"
@@ -1774,6 +1953,7 @@ help:
 	@echo "... test_detection"
 	@echo "... test_fft_threads"
 	@echo "... test_impairments"
+	@echo "... test_live"
 	@echo "... test_montecarlo"
 	@echo "... test_passband"
 	@echo "... test_peak_detect"
@@ -1810,6 +1990,9 @@ help:
 	@echo "... apps/sigan_demo.o"
 	@echo "... apps/sigan_demo.i"
 	@echo "... apps/sigan_demo.s"
+	@echo "... apps/sigan_live_cli.o"
+	@echo "... apps/sigan_live_cli.i"
+	@echo "... apps/sigan_live_cli.s"
 	@echo "... gl_smoke_autogen/mocs_compilation.o"
 	@echo "... gl_smoke_autogen/mocs_compilation.i"
 	@echo "... gl_smoke_autogen/mocs_compilation.s"
@@ -1849,6 +2032,12 @@ help:
 	@echo "... sigan_gui_autogen/mocs_compilation.o"
 	@echo "... sigan_gui_autogen/mocs_compilation.i"
 	@echo "... sigan_gui_autogen/mocs_compilation.s"
+	@echo "... sigan_live_cli_autogen/mocs_compilation.o"
+	@echo "... sigan_live_cli_autogen/mocs_compilation.i"
+	@echo "... sigan_live_cli_autogen/mocs_compilation.s"
+	@echo "... test_live_autogen/mocs_compilation.o"
+	@echo "... test_live_autogen/mocs_compilation.i"
+	@echo "... test_live_autogen/mocs_compilation.s"
 	@echo "... test_sigan_autogen/mocs_compilation.o"
 	@echo "... test_sigan_autogen/mocs_compilation.i"
 	@echo "... test_sigan_autogen/mocs_compilation.s"
@@ -1876,6 +2065,9 @@ help:
 	@echo "... tests/test_impairments.o"
 	@echo "... tests/test_impairments.i"
 	@echo "... tests/test_impairments.s"
+	@echo "... tests/test_live.o"
+	@echo "... tests/test_live.i"
+	@echo "... tests/test_live.s"
 	@echo "... tests/test_montecarlo.o"
 	@echo "... tests/test_montecarlo.i"
 	@echo "... tests/test_montecarlo.s"

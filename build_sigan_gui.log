@@ -1,52 +1,83 @@
 -- FFTW threads: enabled (/usr/lib64/libfftw3f_threads.so)
--- Configuring done (0.6s)
+-- Configuring done (0.7s)
 -- Generating done (0.1s)
 -- Build files have been written to: /home/balaji/radarsim/build_sigan_gui
-[  3%] Built target test_waveforms
-[  5%] Built target radar_cpi
-[  7%] Built target radar_mc
-[ 10%] Built target radar_bench
-[ 12%] Built target test_smoke
-[ 15%] Built target test_spectral
-[ 17%] Built target radar_cli
-[ 20%] Built target test_channel
-[ 22%] Built target test_pipeline
-[ 25%] Built target test_detection
-[ 27%] Built target radar_awg
-[ 30%] Built target test_pyramid
-[ 32%] Built target test_passband
-[ 40%] Built target test_cpi
-[ 40%] Built target test_cfar_neff
-[ 47%] Built target test_montecarlo
-[ 48%] Built target test_impairments
-[ 36%] Built target test_refine
-[ 48%] Built target test_cpi_refine
-[ 50%] Built target test_awg
-[ 53%] Built target test_fft_threads
-[ 55%] Built target test_preset
-[ 57%] Built target test_peak_detect
-[ 60%] Built target test_targets
-[ 60%] Built target radarsim_gui_autogen_timestamp_deps
-[ 60%] Built target sigan_cli_autogen_timestamp_deps
-[ 60%] Built target sigan_demo_autogen_timestamp_deps
-[ 60%] Built target gl_smoke_autogen_timestamp_deps
-[ 60%] Built target test_sigan_autogen_timestamp_deps
-[ 60%] Built target sigan_gui_autogen_timestamp_deps
+[ 11%] Built target radar_awg
+[ 11%] Built target radar_cpi
+[ 11%] Built target radar_bench
+[ 11%] Built target radar_mc
+[ 11%] Built target test_waveforms
+[ 13%] Built target radar_cli
+[ 19%] Built target test_smoke
+[ 20%] Built target test_detection
+[ 20%] Built target test_pipeline
+[ 25%] Built target test_channel
+[ 25%] Built target test_spectral
+[ 27%] Built target test_pyramid
+[ 43%] Built target test_passband
+[ 43%] Built target test_awg
+[ 43%] Built target test_cpi
+[ 45%] Built target test_targets
+[ 45%] Built target test_impairments
+[ 45%] Built target test_cfar_neff
+[ 43%] Built target test_refine
+[ 43%] Built target test_montecarlo
+[ 47%] Built target test_fft_threads
+[ 50%] Built target test_cpi_refine
+[ 54%] Built target test_preset
+[ 54%] Built target test_peak_detect
+[ 54%] Built target sigan_live_cli_autogen_timestamp_deps
+[ 54%] Built target test_sigan_autogen_timestamp_deps
+[ 54%] Built target test_live_autogen_timestamp_deps
+[ 54%] Built target gl_smoke_autogen_timestamp_deps
+[ 54%] Built target sigan_gui_autogen_timestamp_deps
+[ 54%] Built target radarsim_gui_autogen_timestamp_deps
+[ 54%] Built target sigan_cli_autogen_timestamp_deps
+[ 54%] Built target sigan_demo_autogen_timestamp_deps
+[ 56%] Automatic MOC for target sigan_live_cli
+[ 56%] Automatic MOC for target test_live
+[ 57%] Automatic MOC for target gl_smoke
+[ 59%] Automatic MOC for target test_sigan
+[ 60%] Automatic MOC for target sigan_cli
 [ 61%] Automatic MOC for target sigan_demo
-[ 62%] Automatic MOC for target sigan_cli
-[ 65%] Automatic MOC for target radarsim_gui
-[ 65%] Automatic MOC for target test_sigan
-[ 66%] Automatic MOC for target gl_smoke
-[ 67%] Automatic MOC for target sigan_gui
-[ 67%] Built target sigan_demo_autogen
-[ 67%] Built target test_sigan_autogen
-[ 67%] Built target sigan_cli_autogen
-[ 67%] Built target gl_smoke_autogen
-[ 67%] Built target radarsim_gui_autogen
-[ 67%] Built target sigan_gui_autogen
-[ 71%] Built target sigan_demo
-[ 76%] Built target test_sigan
-[ 78%] Built target sigan_cli
-[ 82%] Built target gl_smoke
-[ 90%] Built target sigan_gui
-[100%] Built target radarsim_gui
+[ 62%] Automatic MOC for target sigan_gui
+[ 63%] Automatic MOC for target radarsim_gui
+[ 63%] Built target gl_smoke_autogen
+[ 63%] Built target test_live_autogen
+[ 63%] Built target sigan_cli_autogen
+[ 63%] Built target sigan_demo_autogen
+[ 63%] Built target sigan_live_cli_autogen
+[ 63%] Built target test_sigan_autogen
+[ 64%] Building CXX object CMakeFiles/test_live.dir/tests/test_live.cpp.o
+[ 67%] Building CXX object CMakeFiles/sigan_live_cli.dir/apps/sigan_live_cli.cpp.o
+[ 67%] Building CXX object CMakeFiles/test_live.dir/test_live_autogen/mocs_compilation.cpp.o
+[ 68%] Building CXX object CMakeFiles/sigan_live_cli.dir/sigan_live_cli_autogen/mocs_compilation.cpp.o
+[ 69%] Building CXX object CMakeFiles/sigan_demo.dir/apps/sigan_demo.cpp.o
+[ 72%] Built target gl_smoke
+[ 73%] Building CXX object CMakeFiles/test_sigan.dir/tests/test_sigan.cpp.o
+[ 75%] Building CXX object CMakeFiles/sigan_cli.dir/apps/sigan_cli.cpp.o
+[ 75%] Built target radarsim_gui_autogen
+[ 75%] Built target sigan_gui_autogen
+[ 76%] Building CXX object CMakeFiles/radarsim_gui.dir/radarsim_gui_autogen/mocs_compilation.cpp.o
+[ 77%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/MainWindow.cpp.o
+[ 78%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/SeriesPlot.cpp.o
+[ 79%] Building CXX object CMakeFiles/radarsim_gui.dir/gui/RdPlot.cpp.o
+[ 80%] Building CXX object CMakeFiles/sigan_gui.dir/sigan_gui_autogen/mocs_compilation.cpp.o
+[ 81%] Building CXX object CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o
+[ 82%] Building CXX object CMakeFiles/sigan_gui.dir/gui_sigan/SigMainWindow.cpp.o
+[ 84%] Building CXX object CMakeFiles/sigan_gui.dir/gui/SeriesPlot.cpp.o
+[ 85%] Building CXX object CMakeFiles/sigan_gui.dir/gui/RdPlot.cpp.o
+[ 86%] Linking CXX executable sigan_demo
+[ 87%] Built target sigan_demo
+[ 88%] Linking CXX executable sigan_cli
+[ 89%] Built target sigan_cli
+[ 90%] Linking CXX executable radarsim_gui
+[ 94%] Built target radarsim_gui
+[ 95%] Linking CXX executable sigan_live_cli
+[ 95%] Built target sigan_live_cli
+[ 96%] Linking CXX executable test_live
+[ 96%] Built target test_live
+[ 97%] Linking CXX executable test_sigan
+[ 98%] Built target test_sigan
+[100%] Linking CXX executable sigan_gui
+[100%] Built target sigan_gui

@@ -29,6 +29,7 @@ public:
     void setSeries(std::shared_ptr<const void> keepAlive, std::vector<SeriesTrace> traces, double xStart,
                    double dx, double xScale, const QString& xLabel, const QString& yLabel);
     void clearSeries();
+    void setKeepView(bool k) { keepView_ = k; }   // live mode: keep zoom/pan when new data arrives
     // Vertical dashed markers at display-unit x positions, each with an optional label (peak detections etc.)
     void setMarkers(std::vector<std::pair<double, QString>> m) { markers_ = std::move(m); update(); }
 
@@ -48,6 +49,7 @@ private:
     double idxToX(double u) const { return (xStart_ + u * dx_) * xScale_; }
     double xToIdx(double x) const { return (x / xScale_ - xStart_) / dx_; }
     void resetView();
+    bool keepView_ = false;
     void clampView();
     void zoomAt(double widgetX, double factor);
     bool drawTraces(const QRectF& pr, double dpr);
