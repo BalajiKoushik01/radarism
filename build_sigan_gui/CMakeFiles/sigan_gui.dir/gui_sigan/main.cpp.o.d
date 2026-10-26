@@ -337,6 +337,8 @@ CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o: \
  /usr/include/qt6/QtGui/QPalette /usr/include/qt6/QtGui/qpalette.h \
  /usr/include/qt6/QtGui/qbrush.h /usr/include/qt6/QtWidgets/QStyleFactory \
  /usr/include/qt6/QtWidgets/qstylefactory.h \
+ /usr/include/qt6/QtCore/QTimer /usr/include/qt6/QtCore/qtimer.h \
+ /usr/include/qt6/QtCore/qbasictimer.h \
  /usr/include/qt6/QtGui/QSurfaceFormat \
  /usr/include/qt6/QtGui/qsurfaceformat.h \
  /home/balaji/radarsim/gui_sigan/SigMainWindow.h \
