@@ -574,6 +574,8 @@ CMakeFiles/sigan_gui.dir/gui_sigan/SigMainWindow.cpp.o: \
  /usr/include/qt6/QtWidgets/QDialog /usr/include/qt6/QtWidgets/qdialog.h \
  /usr/include/qt6/QtWidgets/QDialogButtonBox \
  /usr/include/qt6/QtWidgets/qdialogbuttonbox.h \
+ /usr/include/qt6/QtCore/QRegularExpression \
+ /usr/include/qt6/QtCore/qregularexpression.h \
  /home/balaji/radarsim/analyzer/include/sigan/units.hpp \
  /home/balaji/radarsim/gui/RdPlot.h \
  /usr/include/qt6/QtGui/QOpenGLFunctions \
