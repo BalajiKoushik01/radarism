@@ -2,6 +2,7 @@
 #include <QColor>
 #include <QPalette>
 #include <QStyleFactory>
+#include <QTimer>
 #include <QSurfaceFormat>
 #include "SigMainWindow.h"
 
@@ -40,5 +41,6 @@ int main(int argc, char** argv) {
     w.resize(1500, 950);
     w.show();
     if (argc > 1) w.openPath(QString::fromLocal8Bit(argv[1]));
+    else if (qEnvironmentVariable("SIGAN_LIVE").isEmpty()) QTimer::singleShot(300, &w, [&w] { w.offerConnect(); });   // start screen: connect hardware, or Cancel to open files
     return app.exec();
 }

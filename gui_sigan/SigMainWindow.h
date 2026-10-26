@@ -29,6 +29,7 @@ class SigMainWindow : public QMainWindow {
 public:
     SigMainWindow();
     void openPath(const QString& path);
+    void offerConnect();   // shows the connect / test dialog
 
 protected:
     void dragEnterEvent(QDragEnterEvent* e) override;

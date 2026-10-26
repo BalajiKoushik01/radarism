@@ -792,6 +792,8 @@ void SigMainWindow::buildLiveMenu() {
         });
 }
 
+void SigMainWindow::offerConnect() { connectLive(); }
+
 void SigMainWindow::connectLive() {
     if (busy_) return;
     LiveDialog dlg(this);
