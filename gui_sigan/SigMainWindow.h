@@ -4,6 +4,8 @@
 #include <array>
 #include <memory>
 #include "AnalysisData.h"
+#include "sigan/live/engine.hpp"
+#include "sigan/live/source_spec.hpp"
 
 class QTabWidget;
 class QLabel;
@@ -16,6 +18,8 @@ class QTableWidget;
 class QListWidget;
 class QProgressBar;
 class QWidget;
+class QTimer;
+class QAction;
 class QOpenGLWidget;
 class SeriesPlot;
 class RdPlot;
@@ -52,6 +56,14 @@ private:
     void about();
     std::vector<std::pair<QString, QImage>> grabPlots();
     void fail(const QString& msg);
+
+    // live mode
+    void buildLiveMenu();
+    void connectLive();
+    void startLiveWith(const sigan::live::SourceSpec& spec, double fc);
+    void stopLive();
+    void pollLive();
+    void updateTracks(const sigan::live::LiveFrame& f);
 
     // state
     QString path_, formatHint_;
@@ -90,4 +102,15 @@ private:
     QWidget* rdPage_ = nullptr;
     QLabel* rdNote_ = nullptr;
     QProgressBar* progress_ = nullptr;
+
+    // live state
+    sigan::live::LiveEngine eng_;
+    sigan::live::LiveConfig liveCfg_;
+    QTimer* liveTimer_ = nullptr;
+    QLabel* liveStatus_ = nullptr;
+    QTableWidget* trackTable_ = nullptr;
+    QAction* actStop_ = nullptr;
+    QAction* actPause_ = nullptr;
+    bool live_ = false, liveMeta_ = false;
+    std::uint64_t lastNo_ = 0;
 };
