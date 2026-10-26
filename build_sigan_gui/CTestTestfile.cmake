@@ -43,4 +43,6 @@ set_tests_properties([=[fft_threads]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/bal
 add_test([=[peak_detect]=] "/home/balaji/radarsim/build_sigan_gui/test_peak_detect")
 set_tests_properties([=[peak_detect]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/balaji/radarsim/CMakeLists.txt;67;add_test;/home/balaji/radarsim/CMakeLists.txt;0;")
 add_test([=[sigan]=] "/home/balaji/radarsim/build_sigan_gui/test_sigan")
-set_tests_properties([=[sigan]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/balaji/radarsim/analyzer/sigan.cmake;16;add_test;/home/balaji/radarsim/analyzer/sigan.cmake;0;;/home/balaji/radarsim/CMakeLists.txt;100;include;/home/balaji/radarsim/CMakeLists.txt;0;")
+set_tests_properties([=[sigan]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/balaji/radarsim/analyzer/sigan.cmake;21;add_test;/home/balaji/radarsim/analyzer/sigan.cmake;0;;/home/balaji/radarsim/CMakeLists.txt;100;include;/home/balaji/radarsim/CMakeLists.txt;0;")
+add_test([=[sigan_live]=] "/home/balaji/radarsim/build_sigan_gui/test_live")
+set_tests_properties([=[sigan_live]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/balaji/radarsim/analyzer/sigan.cmake;24;add_test;/home/balaji/radarsim/analyzer/sigan.cmake;0;;/home/balaji/radarsim/CMakeLists.txt;100;include;/home/balaji/radarsim/CMakeLists.txt;0;")

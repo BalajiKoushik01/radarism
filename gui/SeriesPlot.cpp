@@ -51,6 +51,7 @@ QRectF SeriesPlot::plotRect() const {
 
 void SeriesPlot::setSeries(std::shared_ptr<const void> keepAlive, std::vector<SeriesTrace> traces, double xStart,
                            double dx, double xScale, const QString& xLabel, const QString& yLabel) {
+    const bool hadData_ = n_ > 0;
     keep_ = std::move(keepAlive);
     traces_ = std::move(traces);
     xStart_ = xStart;
@@ -60,7 +61,7 @@ void SeriesPlot::setSeries(std::shared_ptr<const void> keepAlive, std::vector<Se
     yLabel_ = yLabel;
     n_ = (traces_.empty() || !traces_[0].pyr) ? 0 : traces_[0].pyr->size();
     if (n_ < 2 || !(dx_ > 0.0) || !(xScale_ > 0.0)) n_ = 0;
-    resetView();
+    if (keepView_ && hadData_ && n_ > 0) clampView(); else resetView();
     update();
 }
 

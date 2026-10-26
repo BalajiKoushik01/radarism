@@ -382,6 +382,12 @@
 		"/usr/lib64/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsAdditionalTargetInfo.cmake",
 		"/usr/lib64/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsVersionlessTargets.cmake",
 		"/home/balaji/radarsim/analyzer/sigan.cmake",
+		"/usr/share/cmake/Modules/FindThreads.cmake",
+		"/usr/share/cmake/Modules/CheckLibraryExists.cmake",
+		"/usr/share/cmake/Modules/CheckIncludeFileCXX.cmake",
+		"/usr/share/cmake/Modules/CheckCXXSourceCompiles.cmake",
+		"/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake/Modules/FindPackageMessage.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6Config.cmake",
@@ -438,6 +444,12 @@
 			null
 		],
 		[
+			"/home/balaji/radarsim/gui_sigan/LiveDialog.h",
+			"Mu",
+			"SRJ4AYLB6L/moc_LiveDialog.cpp",
+			null
+		],
+		[
 			"/home/balaji/radarsim/gui_sigan/SigMainWindow.h",
 			"Mu",
 			"SRJ4AYLB6L/moc_SigMainWindow.cpp",
@@ -456,7 +468,7 @@
 		"QT_OPENGL_LIB",
 		"QT_WIDGETS_LIB",
 		"RADAR_FFTW_THREADS=1",
-		"SIGAN_VERSION=\"0.1.0\""
+		"SIGAN_VERSION=\"0.2.0\""
 	],
 	"MOC_DEPEND_FILTERS" : 
 	[
@@ -512,6 +524,8 @@
 		"/home/balaji/radarsim/build_sigan_gui/radarsim_gui_autogen/mocs_compilation.cpp",
 		"/home/balaji/radarsim/build_sigan_gui/sigan_cli_autogen/mocs_compilation.cpp",
 		"/home/balaji/radarsim/build_sigan_gui/sigan_demo_autogen/mocs_compilation.cpp",
+		"/home/balaji/radarsim/build_sigan_gui/sigan_live_cli_autogen/mocs_compilation.cpp",
+		"/home/balaji/radarsim/build_sigan_gui/test_live_autogen/mocs_compilation.cpp",
 		"/home/balaji/radarsim/build_sigan_gui/test_sigan_autogen/mocs_compilation.cpp"
 	],
 	"MULTI_CONFIG" : false,

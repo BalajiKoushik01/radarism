@@ -382,6 +382,12 @@
 		"/usr/lib64/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsAdditionalTargetInfo.cmake",
 		"/usr/lib64/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsVersionlessTargets.cmake",
 		"/home/balaji/radarsim/analyzer/sigan.cmake",
+		"/usr/share/cmake/Modules/FindThreads.cmake",
+		"/usr/share/cmake/Modules/CheckLibraryExists.cmake",
+		"/usr/share/cmake/Modules/CheckIncludeFileCXX.cmake",
+		"/usr/share/cmake/Modules/CheckCXXSourceCompiles.cmake",
+		"/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake/Modules/FindPackageMessage.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib64/cmake/Qt6/Qt6Config.cmake",
@@ -459,7 +465,8 @@
 	[
 		"/home/balaji/radarsim/build_sigan_gui/gl_smoke_autogen/mocs_compilation.cpp",
 		"/home/balaji/radarsim/build_sigan_gui/radarsim_gui_autogen/mocs_compilation.cpp",
-		"/home/balaji/radarsim/build_sigan_gui/sigan_cli_autogen/mocs_compilation.cpp"
+		"/home/balaji/radarsim/build_sigan_gui/sigan_cli_autogen/mocs_compilation.cpp",
+		"/home/balaji/radarsim/build_sigan_gui/sigan_live_cli_autogen/mocs_compilation.cpp"
 	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 6,

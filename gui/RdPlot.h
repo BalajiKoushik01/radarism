@@ -14,6 +14,7 @@ public:
     void setSelected(int row, int col);
     void setColourRange(double rangeDb);
     void resetView();
+    void setKeepView(bool k) { keepView_ = k; }   // live mode: keep zoom/pan when new data arrives
 
 signals:
     void cellSelected(int row, int col);
@@ -37,6 +38,7 @@ private:
     void emitCursor(const QPointF& pt);
 
     radar::CpiResultPtr r_;
+    bool keepView_ = false;
     QImage img_;
     GLuint texture_ = 0;
     bool dirty_ = true;

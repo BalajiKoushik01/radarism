@@ -90,8 +90,10 @@ all: CMakeFiles/test_peak_detect.dir/all
 all: CMakeFiles/radarsim_gui.dir/all
 all: CMakeFiles/gl_smoke.dir/all
 all: CMakeFiles/sigan_cli.dir/all
+all: CMakeFiles/sigan_live_cli.dir/all
 all: CMakeFiles/sigan_demo.dir/all
 all: CMakeFiles/test_sigan.dir/all
+all: CMakeFiles/test_live.dir/all
 all: CMakeFiles/sigan_gui.dir/all
 .PHONY : all
 
@@ -123,8 +125,10 @@ codegen: CMakeFiles/test_peak_detect.dir/codegen
 codegen: CMakeFiles/radarsim_gui.dir/codegen
 codegen: CMakeFiles/gl_smoke.dir/codegen
 codegen: CMakeFiles/sigan_cli.dir/codegen
+codegen: CMakeFiles/sigan_live_cli.dir/codegen
 codegen: CMakeFiles/sigan_demo.dir/codegen
 codegen: CMakeFiles/test_sigan.dir/codegen
+codegen: CMakeFiles/test_live.dir/codegen
 codegen: CMakeFiles/sigan_gui.dir/codegen
 .PHONY : codegen
 
@@ -160,8 +164,10 @@ clean: CMakeFiles/test_peak_detect.dir/clean
 clean: CMakeFiles/radarsim_gui.dir/clean
 clean: CMakeFiles/gl_smoke.dir/clean
 clean: CMakeFiles/sigan_cli.dir/clean
+clean: CMakeFiles/sigan_live_cli.dir/clean
 clean: CMakeFiles/sigan_demo.dir/clean
 clean: CMakeFiles/test_sigan.dir/clean
+clean: CMakeFiles/test_live.dir/clean
 clean: CMakeFiles/sigan_gui.dir/clean
 clean: CMakeFiles/radarsim_gui_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/radarsim_gui_autogen.dir/clean
@@ -169,10 +175,14 @@ clean: CMakeFiles/gl_smoke_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/gl_smoke_autogen.dir/clean
 clean: CMakeFiles/sigan_cli_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/sigan_cli_autogen.dir/clean
+clean: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/clean
+clean: CMakeFiles/sigan_live_cli_autogen.dir/clean
 clean: CMakeFiles/sigan_demo_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/sigan_demo_autogen.dir/clean
 clean: CMakeFiles/test_sigan_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/test_sigan_autogen.dir/clean
+clean: CMakeFiles/test_live_autogen_timestamp_deps.dir/clean
+clean: CMakeFiles/test_live_autogen.dir/clean
 clean: CMakeFiles/sigan_gui_autogen_timestamp_deps.dir/clean
 clean: CMakeFiles/sigan_gui_autogen.dir/clean
 .PHONY : clean
@@ -344,7 +354,7 @@ CMakeFiles/radar_mc.dir/clean:
 CMakeFiles/test_smoke.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_smoke.dir/build.make CMakeFiles/test_smoke.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_smoke.dir/build.make CMakeFiles/test_smoke.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=73,74 "Built target test_smoke"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=81,82 "Built target test_smoke"
 .PHONY : CMakeFiles/test_smoke.dir/all
 
 # Build rule for subdir invocation for target.
@@ -361,7 +371,7 @@ test_smoke: CMakeFiles/test_smoke.dir/rule
 # codegen rule for target.
 CMakeFiles/test_smoke.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_smoke.dir/build.make CMakeFiles/test_smoke.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=73,74 "Finished codegen for target test_smoke"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=81,82 "Finished codegen for target test_smoke"
 .PHONY : CMakeFiles/test_smoke.dir/codegen
 
 # clean rule for target.
@@ -376,7 +386,7 @@ CMakeFiles/test_smoke.dir/clean:
 CMakeFiles/test_waveforms.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_waveforms.dir/build.make CMakeFiles/test_waveforms.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_waveforms.dir/build.make CMakeFiles/test_waveforms.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=79,80 "Built target test_waveforms"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=87,88 "Built target test_waveforms"
 .PHONY : CMakeFiles/test_waveforms.dir/all
 
 # Build rule for subdir invocation for target.
@@ -393,7 +403,7 @@ test_waveforms: CMakeFiles/test_waveforms.dir/rule
 # codegen rule for target.
 CMakeFiles/test_waveforms.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_waveforms.dir/build.make CMakeFiles/test_waveforms.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=79,80 "Finished codegen for target test_waveforms"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=87,88 "Finished codegen for target test_waveforms"
 .PHONY : CMakeFiles/test_waveforms.dir/codegen
 
 # clean rule for target.
@@ -408,7 +418,7 @@ CMakeFiles/test_waveforms.dir/clean:
 CMakeFiles/test_spectral.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spectral.dir/build.make CMakeFiles/test_spectral.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spectral.dir/build.make CMakeFiles/test_spectral.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=75,76 "Built target test_spectral"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=83,84 "Built target test_spectral"
 .PHONY : CMakeFiles/test_spectral.dir/all
 
 # Build rule for subdir invocation for target.
@@ -425,7 +435,7 @@ test_spectral: CMakeFiles/test_spectral.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spectral.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spectral.dir/build.make CMakeFiles/test_spectral.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=75,76 "Finished codegen for target test_spectral"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=83,84 "Finished codegen for target test_spectral"
 .PHONY : CMakeFiles/test_spectral.dir/codegen
 
 # clean rule for target.
@@ -440,7 +450,7 @@ CMakeFiles/test_spectral.dir/clean:
 CMakeFiles/test_channel.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_channel.dir/build.make CMakeFiles/test_channel.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_channel.dir/build.make CMakeFiles/test_channel.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=43,44 "Built target test_channel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=47,48 "Built target test_channel"
 .PHONY : CMakeFiles/test_channel.dir/all
 
 # Build rule for subdir invocation for target.
@@ -457,7 +467,7 @@ test_channel: CMakeFiles/test_channel.dir/rule
 # codegen rule for target.
 CMakeFiles/test_channel.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_channel.dir/build.make CMakeFiles/test_channel.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=43,44 "Finished codegen for target test_channel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=47,48 "Finished codegen for target test_channel"
 .PHONY : CMakeFiles/test_channel.dir/codegen
 
 # clean rule for target.
@@ -472,7 +482,7 @@ CMakeFiles/test_channel.dir/clean:
 CMakeFiles/test_detection.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_detection.dir/build.make CMakeFiles/test_detection.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_detection.dir/build.make CMakeFiles/test_detection.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=49,50 "Built target test_detection"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=53,54 "Built target test_detection"
 .PHONY : CMakeFiles/test_detection.dir/all
 
 # Build rule for subdir invocation for target.
@@ -489,7 +499,7 @@ test_detection: CMakeFiles/test_detection.dir/rule
 # codegen rule for target.
 CMakeFiles/test_detection.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_detection.dir/build.make CMakeFiles/test_detection.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=49,50 "Finished codegen for target test_detection"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=53,54 "Finished codegen for target test_detection"
 .PHONY : CMakeFiles/test_detection.dir/codegen
 
 # clean rule for target.
@@ -504,7 +514,7 @@ CMakeFiles/test_detection.dir/clean:
 CMakeFiles/test_pipeline.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pipeline.dir/build.make CMakeFiles/test_pipeline.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pipeline.dir/build.make CMakeFiles/test_pipeline.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=61,62 "Built target test_pipeline"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=69,70 "Built target test_pipeline"
 .PHONY : CMakeFiles/test_pipeline.dir/all
 
 # Build rule for subdir invocation for target.
@@ -521,7 +531,7 @@ test_pipeline: CMakeFiles/test_pipeline.dir/rule
 # codegen rule for target.
 CMakeFiles/test_pipeline.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pipeline.dir/build.make CMakeFiles/test_pipeline.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=61,62 "Finished codegen for target test_pipeline"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=69,70 "Finished codegen for target test_pipeline"
 .PHONY : CMakeFiles/test_pipeline.dir/codegen
 
 # clean rule for target.
@@ -536,7 +546,7 @@ CMakeFiles/test_pipeline.dir/clean:
 CMakeFiles/test_pyramid.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pyramid.dir/build.make CMakeFiles/test_pyramid.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pyramid.dir/build.make CMakeFiles/test_pyramid.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=65,66 "Built target test_pyramid"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=73,74 "Built target test_pyramid"
 .PHONY : CMakeFiles/test_pyramid.dir/all
 
 # Build rule for subdir invocation for target.
@@ -553,7 +563,7 @@ test_pyramid: CMakeFiles/test_pyramid.dir/rule
 # codegen rule for target.
 CMakeFiles/test_pyramid.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_pyramid.dir/build.make CMakeFiles/test_pyramid.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=65,66 "Finished codegen for target test_pyramid"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=73,74 "Finished codegen for target test_pyramid"
 .PHONY : CMakeFiles/test_pyramid.dir/codegen
 
 # clean rule for target.
@@ -568,7 +578,7 @@ CMakeFiles/test_pyramid.dir/clean:
 CMakeFiles/test_passband.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_passband.dir/build.make CMakeFiles/test_passband.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_passband.dir/build.make CMakeFiles/test_passband.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=57,58 "Built target test_passband"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=65,66 "Built target test_passband"
 .PHONY : CMakeFiles/test_passband.dir/all
 
 # Build rule for subdir invocation for target.
@@ -585,7 +595,7 @@ test_passband: CMakeFiles/test_passband.dir/rule
 # codegen rule for target.
 CMakeFiles/test_passband.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_passband.dir/build.make CMakeFiles/test_passband.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=57,58 "Finished codegen for target test_passband"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=65,66 "Finished codegen for target test_passband"
 .PHONY : CMakeFiles/test_passband.dir/codegen
 
 # clean rule for target.
@@ -600,7 +610,7 @@ CMakeFiles/test_passband.dir/clean:
 CMakeFiles/test_refine.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_refine.dir/build.make CMakeFiles/test_refine.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_refine.dir/build.make CMakeFiles/test_refine.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=67,68 "Built target test_refine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=75,76 "Built target test_refine"
 .PHONY : CMakeFiles/test_refine.dir/all
 
 # Build rule for subdir invocation for target.
@@ -617,7 +627,7 @@ test_refine: CMakeFiles/test_refine.dir/rule
 # codegen rule for target.
 CMakeFiles/test_refine.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_refine.dir/build.make CMakeFiles/test_refine.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=67,68 "Finished codegen for target test_refine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=75,76 "Finished codegen for target test_refine"
 .PHONY : CMakeFiles/test_refine.dir/codegen
 
 # clean rule for target.
@@ -632,7 +642,7 @@ CMakeFiles/test_refine.dir/clean:
 CMakeFiles/test_cpi.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi.dir/build.make CMakeFiles/test_cpi.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi.dir/build.make CMakeFiles/test_cpi.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=45,46 "Built target test_cpi"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=49,50 "Built target test_cpi"
 .PHONY : CMakeFiles/test_cpi.dir/all
 
 # Build rule for subdir invocation for target.
@@ -649,7 +659,7 @@ test_cpi: CMakeFiles/test_cpi.dir/rule
 # codegen rule for target.
 CMakeFiles/test_cpi.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi.dir/build.make CMakeFiles/test_cpi.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=45,46 "Finished codegen for target test_cpi"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=49,50 "Finished codegen for target test_cpi"
 .PHONY : CMakeFiles/test_cpi.dir/codegen
 
 # clean rule for target.
@@ -664,7 +674,7 @@ CMakeFiles/test_cpi.dir/clean:
 CMakeFiles/test_montecarlo.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_montecarlo.dir/build.make CMakeFiles/test_montecarlo.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_montecarlo.dir/build.make CMakeFiles/test_montecarlo.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=55,56 "Built target test_montecarlo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=63,64 "Built target test_montecarlo"
 .PHONY : CMakeFiles/test_montecarlo.dir/all
 
 # Build rule for subdir invocation for target.
@@ -681,7 +691,7 @@ test_montecarlo: CMakeFiles/test_montecarlo.dir/rule
 # codegen rule for target.
 CMakeFiles/test_montecarlo.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_montecarlo.dir/build.make CMakeFiles/test_montecarlo.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=55,56 "Finished codegen for target test_montecarlo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=63,64 "Finished codegen for target test_montecarlo"
 .PHONY : CMakeFiles/test_montecarlo.dir/codegen
 
 # clean rule for target.
@@ -696,7 +706,7 @@ CMakeFiles/test_montecarlo.dir/clean:
 CMakeFiles/test_cfar_neff.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cfar_neff.dir/build.make CMakeFiles/test_cfar_neff.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cfar_neff.dir/build.make CMakeFiles/test_cfar_neff.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=41,42 "Built target test_cfar_neff"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=45,46 "Built target test_cfar_neff"
 .PHONY : CMakeFiles/test_cfar_neff.dir/all
 
 # Build rule for subdir invocation for target.
@@ -713,7 +723,7 @@ test_cfar_neff: CMakeFiles/test_cfar_neff.dir/rule
 # codegen rule for target.
 CMakeFiles/test_cfar_neff.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cfar_neff.dir/build.make CMakeFiles/test_cfar_neff.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=41,42 "Finished codegen for target test_cfar_neff"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=45,46 "Finished codegen for target test_cfar_neff"
 .PHONY : CMakeFiles/test_cfar_neff.dir/codegen
 
 # clean rule for target.
@@ -728,7 +738,7 @@ CMakeFiles/test_cfar_neff.dir/clean:
 CMakeFiles/test_awg.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_awg.dir/build.make CMakeFiles/test_awg.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_awg.dir/build.make CMakeFiles/test_awg.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=39,40 "Built target test_awg"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=43,44 "Built target test_awg"
 .PHONY : CMakeFiles/test_awg.dir/all
 
 # Build rule for subdir invocation for target.
@@ -745,7 +755,7 @@ test_awg: CMakeFiles/test_awg.dir/rule
 # codegen rule for target.
 CMakeFiles/test_awg.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_awg.dir/build.make CMakeFiles/test_awg.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=39,40 "Finished codegen for target test_awg"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=43,44 "Finished codegen for target test_awg"
 .PHONY : CMakeFiles/test_awg.dir/codegen
 
 # clean rule for target.
@@ -760,7 +770,7 @@ CMakeFiles/test_awg.dir/clean:
 CMakeFiles/test_impairments.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_impairments.dir/build.make CMakeFiles/test_impairments.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_impairments.dir/build.make CMakeFiles/test_impairments.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=53,54 "Built target test_impairments"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=57,58 "Built target test_impairments"
 .PHONY : CMakeFiles/test_impairments.dir/all
 
 # Build rule for subdir invocation for target.
@@ -777,7 +787,7 @@ test_impairments: CMakeFiles/test_impairments.dir/rule
 # codegen rule for target.
 CMakeFiles/test_impairments.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_impairments.dir/build.make CMakeFiles/test_impairments.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=53,54 "Finished codegen for target test_impairments"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=57,58 "Finished codegen for target test_impairments"
 .PHONY : CMakeFiles/test_impairments.dir/codegen
 
 # clean rule for target.
@@ -792,7 +802,7 @@ CMakeFiles/test_impairments.dir/clean:
 CMakeFiles/test_targets.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_targets.dir/build.make CMakeFiles/test_targets.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_targets.dir/build.make CMakeFiles/test_targets.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=77,78 "Built target test_targets"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=85,86 "Built target test_targets"
 .PHONY : CMakeFiles/test_targets.dir/all
 
 # Build rule for subdir invocation for target.
@@ -809,7 +819,7 @@ test_targets: CMakeFiles/test_targets.dir/rule
 # codegen rule for target.
 CMakeFiles/test_targets.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_targets.dir/build.make CMakeFiles/test_targets.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=77,78 "Finished codegen for target test_targets"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=85,86 "Finished codegen for target test_targets"
 .PHONY : CMakeFiles/test_targets.dir/codegen
 
 # clean rule for target.
@@ -824,7 +834,7 @@ CMakeFiles/test_targets.dir/clean:
 CMakeFiles/test_cpi_refine.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi_refine.dir/build.make CMakeFiles/test_cpi_refine.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi_refine.dir/build.make CMakeFiles/test_cpi_refine.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=47,48 "Built target test_cpi_refine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=51,52 "Built target test_cpi_refine"
 .PHONY : CMakeFiles/test_cpi_refine.dir/all
 
 # Build rule for subdir invocation for target.
@@ -841,7 +851,7 @@ test_cpi_refine: CMakeFiles/test_cpi_refine.dir/rule
 # codegen rule for target.
 CMakeFiles/test_cpi_refine.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cpi_refine.dir/build.make CMakeFiles/test_cpi_refine.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=47,48 "Finished codegen for target test_cpi_refine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=51,52 "Finished codegen for target test_cpi_refine"
 .PHONY : CMakeFiles/test_cpi_refine.dir/codegen
 
 # clean rule for target.
@@ -856,7 +866,7 @@ CMakeFiles/test_cpi_refine.dir/clean:
 CMakeFiles/test_preset.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_preset.dir/build.make CMakeFiles/test_preset.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_preset.dir/build.make CMakeFiles/test_preset.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=63,64 "Built target test_preset"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=71,72 "Built target test_preset"
 .PHONY : CMakeFiles/test_preset.dir/all
 
 # Build rule for subdir invocation for target.
@@ -873,7 +883,7 @@ test_preset: CMakeFiles/test_preset.dir/rule
 # codegen rule for target.
 CMakeFiles/test_preset.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_preset.dir/build.make CMakeFiles/test_preset.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=63,64 "Finished codegen for target test_preset"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=71,72 "Finished codegen for target test_preset"
 .PHONY : CMakeFiles/test_preset.dir/codegen
 
 # clean rule for target.
@@ -888,7 +898,7 @@ CMakeFiles/test_preset.dir/clean:
 CMakeFiles/test_fft_threads.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_fft_threads.dir/build.make CMakeFiles/test_fft_threads.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_fft_threads.dir/build.make CMakeFiles/test_fft_threads.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=51,52 "Built target test_fft_threads"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=55,56 "Built target test_fft_threads"
 .PHONY : CMakeFiles/test_fft_threads.dir/all
 
 # Build rule for subdir invocation for target.
@@ -905,7 +915,7 @@ test_fft_threads: CMakeFiles/test_fft_threads.dir/rule
 # codegen rule for target.
 CMakeFiles/test_fft_threads.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_fft_threads.dir/build.make CMakeFiles/test_fft_threads.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=51,52 "Finished codegen for target test_fft_threads"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=55,56 "Finished codegen for target test_fft_threads"
 .PHONY : CMakeFiles/test_fft_threads.dir/codegen
 
 # clean rule for target.
@@ -920,7 +930,7 @@ CMakeFiles/test_fft_threads.dir/clean:
 CMakeFiles/test_peak_detect.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_peak_detect.dir/build.make CMakeFiles/test_peak_detect.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_peak_detect.dir/build.make CMakeFiles/test_peak_detect.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=59,60 "Built target test_peak_detect"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=67,68 "Built target test_peak_detect"
 .PHONY : CMakeFiles/test_peak_detect.dir/all
 
 # Build rule for subdir invocation for target.
@@ -937,7 +947,7 @@ test_peak_detect: CMakeFiles/test_peak_detect.dir/rule
 # codegen rule for target.
 CMakeFiles/test_peak_detect.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_peak_detect.dir/build.make CMakeFiles/test_peak_detect.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=59,60 "Finished codegen for target test_peak_detect"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=67,68 "Finished codegen for target test_peak_detect"
 .PHONY : CMakeFiles/test_peak_detect.dir/codegen
 
 # clean rule for target.
@@ -1045,6 +1055,39 @@ CMakeFiles/sigan_cli.dir/clean:
 .PHONY : CMakeFiles/sigan_cli.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/sigan_live_cli.dir
+
+# All Build rule for target.
+CMakeFiles/sigan_live_cli.dir/all: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+CMakeFiles/sigan_live_cli.dir/all: CMakeFiles/sigan_live_cli_autogen.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=39,40,41 "Built target sigan_live_cli"
+.PHONY : CMakeFiles/sigan_live_cli.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sigan_live_cli.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sigan_live_cli.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/sigan_live_cli.dir/rule
+
+# Convenience name for target.
+sigan_live_cli: CMakeFiles/sigan_live_cli.dir/rule
+.PHONY : sigan_live_cli
+
+# codegen rule for target.
+CMakeFiles/sigan_live_cli.dir/codegen: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=39,40,41 "Finished codegen for target sigan_live_cli"
+.PHONY : CMakeFiles/sigan_live_cli.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sigan_live_cli.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli.dir/build.make CMakeFiles/sigan_live_cli.dir/clean
+.PHONY : CMakeFiles/sigan_live_cli.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/sigan_demo.dir
 
 # All Build rule for target.
@@ -1085,7 +1128,7 @@ CMakeFiles/test_sigan.dir/all: CMakeFiles/test_sigan_autogen_timestamp_deps.dir/
 CMakeFiles/test_sigan.dir/all: CMakeFiles/test_sigan_autogen.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan.dir/build.make CMakeFiles/test_sigan.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan.dir/build.make CMakeFiles/test_sigan.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=69,70,71 "Built target test_sigan"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=77,78,79 "Built target test_sigan"
 .PHONY : CMakeFiles/test_sigan.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1102,13 +1145,46 @@ test_sigan: CMakeFiles/test_sigan.dir/rule
 # codegen rule for target.
 CMakeFiles/test_sigan.dir/codegen: CMakeFiles/test_sigan_autogen_timestamp_deps.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan.dir/build.make CMakeFiles/test_sigan.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=69,70,71 "Finished codegen for target test_sigan"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=77,78,79 "Finished codegen for target test_sigan"
 .PHONY : CMakeFiles/test_sigan.dir/codegen
 
 # clean rule for target.
 CMakeFiles/test_sigan.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan.dir/build.make CMakeFiles/test_sigan.dir/clean
 .PHONY : CMakeFiles/test_sigan.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_live.dir
+
+# All Build rule for target.
+CMakeFiles/test_live.dir/all: CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+CMakeFiles/test_live.dir/all: CMakeFiles/test_live_autogen.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=59,60,61 "Built target test_live"
+.PHONY : CMakeFiles/test_live.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_live.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_live.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/test_live.dir/rule
+
+# Convenience name for target.
+test_live: CMakeFiles/test_live.dir/rule
+.PHONY : test_live
+
+# codegen rule for target.
+CMakeFiles/test_live.dir/codegen: CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=59,60,61 "Finished codegen for target test_live"
+.PHONY : CMakeFiles/test_live.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_live.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live.dir/build.make CMakeFiles/test_live.dir/clean
+.PHONY : CMakeFiles/test_live.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/sigan_gui.dir
@@ -1336,6 +1412,70 @@ CMakeFiles/sigan_cli_autogen.dir/clean:
 .PHONY : CMakeFiles/sigan_cli_autogen.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir
+
+# All Build rule for target.
+CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build.make CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build.make CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num= "Built target sigan_live_cli_autogen_timestamp_deps"
+.PHONY : CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/rule
+
+# Convenience name for target.
+sigan_live_cli_autogen_timestamp_deps: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/rule
+.PHONY : sigan_live_cli_autogen_timestamp_deps
+
+# codegen rule for target.
+CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build.make CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num= "Finished codegen for target sigan_live_cli_autogen_timestamp_deps"
+.PHONY : CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/build.make CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/clean
+.PHONY : CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/sigan_live_cli_autogen.dir
+
+# All Build rule for target.
+CMakeFiles/sigan_live_cli_autogen.dir/all: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen.dir/build.make CMakeFiles/sigan_live_cli_autogen.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen.dir/build.make CMakeFiles/sigan_live_cli_autogen.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=42 "Built target sigan_live_cli_autogen"
+.PHONY : CMakeFiles/sigan_live_cli_autogen.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sigan_live_cli_autogen.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sigan_live_cli_autogen.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/sigan_live_cli_autogen.dir/rule
+
+# Convenience name for target.
+sigan_live_cli_autogen: CMakeFiles/sigan_live_cli_autogen.dir/rule
+.PHONY : sigan_live_cli_autogen
+
+# codegen rule for target.
+CMakeFiles/sigan_live_cli_autogen.dir/codegen: CMakeFiles/sigan_live_cli_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen.dir/build.make CMakeFiles/sigan_live_cli_autogen.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=42 "Finished codegen for target sigan_live_cli_autogen"
+.PHONY : CMakeFiles/sigan_live_cli_autogen.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sigan_live_cli_autogen.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sigan_live_cli_autogen.dir/build.make CMakeFiles/sigan_live_cli_autogen.dir/clean
+.PHONY : CMakeFiles/sigan_live_cli_autogen.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/sigan_demo_autogen_timestamp_deps.dir
 
 # All Build rule for target.
@@ -1438,7 +1578,7 @@ CMakeFiles/test_sigan_autogen_timestamp_deps.dir/clean:
 CMakeFiles/test_sigan_autogen.dir/all: CMakeFiles/test_sigan_autogen_timestamp_deps.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan_autogen.dir/build.make CMakeFiles/test_sigan_autogen.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan_autogen.dir/build.make CMakeFiles/test_sigan_autogen.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=72 "Built target test_sigan_autogen"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=80 "Built target test_sigan_autogen"
 .PHONY : CMakeFiles/test_sigan_autogen.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1455,13 +1595,77 @@ test_sigan_autogen: CMakeFiles/test_sigan_autogen.dir/rule
 # codegen rule for target.
 CMakeFiles/test_sigan_autogen.dir/codegen: CMakeFiles/test_sigan_autogen_timestamp_deps.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan_autogen.dir/build.make CMakeFiles/test_sigan_autogen.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=72 "Finished codegen for target test_sigan_autogen"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=80 "Finished codegen for target test_sigan_autogen"
 .PHONY : CMakeFiles/test_sigan_autogen.dir/codegen
 
 # clean rule for target.
 CMakeFiles/test_sigan_autogen.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_sigan_autogen.dir/build.make CMakeFiles/test_sigan_autogen.dir/clean
 .PHONY : CMakeFiles/test_sigan_autogen.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_live_autogen_timestamp_deps.dir
+
+# All Build rule for target.
+CMakeFiles/test_live_autogen_timestamp_deps.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen_timestamp_deps.dir/build.make CMakeFiles/test_live_autogen_timestamp_deps.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen_timestamp_deps.dir/build.make CMakeFiles/test_live_autogen_timestamp_deps.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num= "Built target test_live_autogen_timestamp_deps"
+.PHONY : CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_live_autogen_timestamp_deps.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/test_live_autogen_timestamp_deps.dir/rule
+
+# Convenience name for target.
+test_live_autogen_timestamp_deps: CMakeFiles/test_live_autogen_timestamp_deps.dir/rule
+.PHONY : test_live_autogen_timestamp_deps
+
+# codegen rule for target.
+CMakeFiles/test_live_autogen_timestamp_deps.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen_timestamp_deps.dir/build.make CMakeFiles/test_live_autogen_timestamp_deps.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num= "Finished codegen for target test_live_autogen_timestamp_deps"
+.PHONY : CMakeFiles/test_live_autogen_timestamp_deps.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_live_autogen_timestamp_deps.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen_timestamp_deps.dir/build.make CMakeFiles/test_live_autogen_timestamp_deps.dir/clean
+.PHONY : CMakeFiles/test_live_autogen_timestamp_deps.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_live_autogen.dir
+
+# All Build rule for target.
+CMakeFiles/test_live_autogen.dir/all: CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen.dir/build.make CMakeFiles/test_live_autogen.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen.dir/build.make CMakeFiles/test_live_autogen.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=62 "Built target test_live_autogen"
+.PHONY : CMakeFiles/test_live_autogen.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_live_autogen.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_live_autogen.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/balaji/radarsim/build_sigan_gui/CMakeFiles 0
+.PHONY : CMakeFiles/test_live_autogen.dir/rule
+
+# Convenience name for target.
+test_live_autogen: CMakeFiles/test_live_autogen.dir/rule
+.PHONY : test_live_autogen
+
+# codegen rule for target.
+CMakeFiles/test_live_autogen.dir/codegen: CMakeFiles/test_live_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen.dir/build.make CMakeFiles/test_live_autogen.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=62 "Finished codegen for target test_live_autogen"
+.PHONY : CMakeFiles/test_live_autogen.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_live_autogen.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_live_autogen.dir/build.make CMakeFiles/test_live_autogen.dir/clean
+.PHONY : CMakeFiles/test_live_autogen.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/sigan_gui_autogen_timestamp_deps.dir
