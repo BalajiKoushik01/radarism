@@ -36,12 +36,14 @@
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QTextStream>
+#include <QTimer>
 #include <QThread>
 #include <QUrl>
 #include <QVBoxLayout>
 #include <cmath>
 #include <fstream>
 
+#include "LiveDialog.h"
 #include "RdPlot.h"
 #include "SeriesPlot.h"
 #include "sigan/loaders.hpp"
@@ -301,11 +303,24 @@ void SigMainWindow::buildUi() {
     tabs_->addTab(rdPage_, "Range-Doppler");
     connect(rd_, &RdPlot::cursorInfo, this, [this](const QString& s) { statusBar()->showMessage(s); });
 
+    auto* trp = new QWidget;
+    auto* trl = new QVBoxLayout(trp);
+    trl->addWidget(new QLabel("<b>Tracks</b> (live mode: confirmed after 3 hits in 5 updates, dropped after 5 misses)"));
+    trackTable_ = makeTable({"ID", "State", "Range [m]", "Velocity [m/s]", "SNR [dB]", "Hits", "Misses"});
+    trl->addWidget(trackTable_, 1);
+    tabs_->addTab(trp, "Tracks");
+
+    liveTimer_ = new QTimer(this);
+    connect(liveTimer_, &QTimer::timeout, this, [this] { pollLive(); });
+
     progress_ = new QProgressBar;
     progress_->setRange(0, 0);
     progress_->setMaximumWidth(160);
     progress_->hide();
     statusBar()->addPermanentWidget(progress_);
+    liveStatus_ = new QLabel;
+    liveStatus_->setTextFormat(Qt::RichText);
+    statusBar()->addPermanentWidget(liveStatus_);
 }
 
 void SigMainWindow::buildMenus() {
@@ -319,6 +334,7 @@ void SigMainWindow::buildMenus() {
     s->setShortcut(QKeySequence::Save);
     f->addSeparator();
     f->addAction("&Quit", this, [this] { close(); })->setShortcut(QKeySequence::Quit);
+    buildLiveMenu();
     auto* h = menuBar()->addMenu("&Help");
     h->addAction("&About", this, [this] { about(); });
 }
@@ -357,6 +373,7 @@ void SigMainWindow::dropEvent(QDropEvent* e) {
 void SigMainWindow::closeEvent(QCloseEvent* e) {
     QSettings s;
     s.setValue("formatHint", fmtBox_->currentText());
+    stopLive();
     e->accept();
 }
 
@@ -375,6 +392,7 @@ void SigMainWindow::chooseFile() {
 
 void SigMainWindow::openPath(const QString& path) {
     if (busy_) return;
+    if (live_) stopLive();
     user_ = Meta{};
     if (havePending_) { user_ = pendingUser_; havePending_ = false; }
     startLoad(path);
@@ -484,6 +502,17 @@ void SigMainWindow::collectOverrides(bool& ok) {
 }
 
 void SigMainWindow::onAnalyseClicked() {
+    if (live_) {   // apply the edited values to the running engine and re-estimate
+        bool ok = true;
+        collectOverrides(ok);
+        if (!ok) return;
+        liveCfg_.user = user_;
+        liveCfg_.opt = currentOptions();
+        eng_.set_config(liveCfg_);
+        liveMeta_ = false;
+        statusBar()->showMessage("Live: new values applied, re-estimating ...", 4000);
+        return;
+    }
     if (busy_ || !cap_) return;
     bool ok = true;
     collectOverrides(ok);
@@ -549,7 +578,9 @@ QString SigMainWindow::summaryHtml(const AnalysisData& d) const {
 void SigMainWindow::showResult(const std::shared_ptr<AnalysisData>& d) {
     const auto& m = d->cap->meta;
     const auto& r = d->res;
-    showMeta(m);
+    for (auto* p : {timeIq_, timePwr_, spec_, prof_}) p->setKeepView(live_);
+    rd_->setKeepView(live_);
+    if (!live_ || !liveMeta_) { showMeta(m); liveMeta_ = live_; }   // live: do not overwrite what the user is typing
     summary_->setText(summaryHtml(*d));
 
     peakTable_->setRowCount(0);
@@ -629,7 +660,7 @@ void SigMainWindow::showResult(const std::shared_ptr<AnalysisData>& d) {
         rdNote_->setText("No range-Doppler map for this capture (it needs a pulsed signal with at least 4 pulses).");
         tabs_->setTabEnabled(4, false);
     }
-    tabs_->setCurrentIndex(qEnvironmentVariableIntValue("SIGAN_TAB"));   // SIGAN_TAB=n opens tab n (testing aid)
+    if (!live_) tabs_->setCurrentIndex(qEnvironmentVariableIntValue("SIGAN_TAB"));   // SIGAN_TAB=n opens tab n (testing aid)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -736,4 +767,102 @@ void SigMainWindow::openSession() {
     if (op.contains("peak_db")) thrSpin_->setValue(op["peak_db"].toDouble());
     if (op.contains("max_pulses")) maxPulses_->setValue(op["max_pulses"].toInt());
     openPath(file);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Live mode
+void SigMainWindow::buildLiveMenu() {
+    auto* m = menuBar()->addMenu("&Live");
+    auto* c = m->addAction("&Connect...", this, [this] { connectLive(); });
+    c->setShortcut(QKeySequence("Ctrl+L"));
+    actStop_ = m->addAction("&Stop", this, [this] { stopLive(); });
+    actStop_->setEnabled(false);
+    actPause_ = m->addAction("&Pause display");
+    actPause_->setCheckable(true);
+    actPause_->setShortcut(QKeySequence("Space"));
+    m->addSeparator();
+    m->addAction("&Re-estimate parameters", this, [this] { if (live_) { eng_.relock(); liveMeta_ = false; } });
+    m->addAction("Reset &tracks", this, [this] { if (live_) eng_.reset_tracks(); });
+    if (qEnvironmentVariable("SIGAN_LIVE") == "sim")   // testing aid: start the simulator on launch
+        QTimer::singleShot(300, this, [this] {
+            sigan::live::SourceSpec sp;
+            sp.sim.scenario = qEnvironmentVariableIntValue("SIGAN_LIVE_SCENARIO");
+            sp.sim.interval_ms = 150;
+            startLiveWith(sp, 10e9);
+        });
+}
+
+void SigMainWindow::connectLive() {
+    if (busy_) return;
+    LiveDialog dlg(this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    startLiveWith(dlg.spec(), dlg.fc());
+}
+
+void SigMainWindow::startLiveWith(const sigan::live::SourceSpec& spec, double fc) {
+    stopLive();
+    user_ = Meta{};
+    if (fc > 0.0) user_.fc.set(fc, Src::User);
+    cap_.reset();
+    data_.reset();
+    liveCfg_ = sigan::live::LiveConfig{};
+    liveCfg_.user = user_;
+    liveCfg_.opt = currentOptions();
+    liveCfg_.window_pulses = 64;
+    liveCfg_.min_update_ms = 100;
+    path_ = "live";
+    lastNo_ = 0;
+    liveMeta_ = false;
+    live_ = true;
+    eng_.start(sigan::live::make_source(spec), liveCfg_);
+    actStop_->setEnabled(true);
+    liveTimer_->start(80);
+    fileLabel_->setText("LIVE source");
+    tabs_->setCurrentIndex(qEnvironmentVariableIntValue("SIGAN_TAB"));   // testing aid
+    statusBar()->showMessage("Connecting ...");
+}
+
+void SigMainWindow::stopLive() {
+    if (!live_) return;
+    liveTimer_->stop();
+    eng_.stop();
+    live_ = false;
+    actStop_->setEnabled(false);
+    actPause_->setChecked(false);
+    liveStatus_->clear();
+    statusBar()->showMessage("Live stopped. The last frame is kept: you can save the report or the session.", 6000);
+}
+
+void SigMainWindow::pollLive() {
+    const auto st = eng_.status();
+    if (st.state == sigan::live::LiveStatus::Failed) {
+        const QString e = QString::fromStdString(st.error);
+        stopLive();
+        QMessageBox::warning(this, "SigAn live", "The live source stopped:\n\n" + e);
+        return;
+    }
+    liveStatus_->setText(QString("<b style='color:%1'>LIVE</b> %2 | %3 fps | analysis %4 ms | dropped %5 | %6")
+                             .arg(st.state == sigan::live::LiveStatus::Running ? "#66bb6a" : "#ffa726")
+                             .arg(QString::fromStdString(st.source_name))
+                             .arg(st.fps, 0, 'f', 1).arg(st.proc_ms, 0, 'f', 0).arg(st.dropped)
+                             .arg(st.locked ? "parameters locked" : "estimating"));
+    std::shared_ptr<const sigan::live::LiveFrame> f;
+    if (!eng_.poll(f, lastNo_)) return;
+    if (lastNo_ == 1) statusBar()->clearMessage();
+    if (actPause_->isChecked()) return;
+    cap_ = f->cap;
+    base_ = cap_->meta;
+    sigan::ProcOptions o = liveCfg_.opt;
+    o.max_pulses = liveCfg_.window_pulses;
+    data_ = makeAnalysisData(f->cap, f->est, f->res, o);
+    showResult(data_);
+    updateTracks(*f);
+}
+
+void SigMainWindow::updateTracks(const sigan::live::LiveFrame& f) {
+    trackTable_->setRowCount(0);
+    for (const auto& t : f.tracks)
+        addRow(trackTable_, {QString::number(t.id), t.confirmed ? "confirmed" : "tentative", QString::number(t.range_m, 'f', 1),
+                             t.has_vel ? QString::number(t.vel_mps, 'f', 2) : QString("n/a"), QString::number(t.snr_db, 'f', 1),
+                             QString::number(t.hits), QString::number(t.misses)});
 }

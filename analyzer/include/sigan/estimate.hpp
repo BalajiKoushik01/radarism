@@ -293,8 +293,8 @@ inline void estimate_structure(Capture& c, Estimate& e) {
             if (bv > 0.1 * ac(0) * (1.0 - static_cast<double>(best) / static_cast<double>(N)) * 0.3) {
                 // refine with the farthest multiple that still shows a clear peak
                 double lag = static_cast<double>(best);
-                auto refine = [&](double guess) {
-                    const std::size_t w = static_cast<std::size_t>(std::max(3.0, guess * 0.003));
+                auto refine = [&](double guess, double w_samples) {
+                    const std::size_t w = static_cast<std::size_t>(std::max(3.0, w_samples));
                     const std::size_t g = static_cast<std::size_t>(guess);
                     std::size_t bl = g;
                     double bvv = -1e300;
@@ -308,15 +308,17 @@ inline void estimate_structure(Capture& c, Estimate& e) {
                     }
                     return std::make_pair(static_cast<double>(bl) + off, bvv);
                 };
-                for (int pass = 0; pass < 3; ++pass) {
-                    const std::size_t kmax = static_cast<std::size_t>((static_cast<double>(N) * 0.9) / lag);
-                    if (kmax < 2) break;
-                    const auto pk = refine(lag * static_cast<double>(kmax));
-                    const auto p1 = refine(lag);
-                    if (pk.second > 0.25 * p1.second * (1.0 - static_cast<double>(kmax)) * 0 + 0.0 && pk.second > 0.2 * bv * (1.0 - lag * kmax / static_cast<double>(N)) / 1.0)
-                        lag = pk.first / static_cast<double>(kmax);
-                    else
-                        break;
+                // step out through multiples of the period (x4 each time) so the search window always covers the accumulated error
+                std::size_t kc = 1;
+                const std::size_t kmax = static_cast<std::size_t>((static_cast<double>(N) * 0.9) / lag);
+                while (kc < kmax) {
+                    const std::size_t K = std::min(kmax, kc * 4);
+                    const double err_per_period = 0.6 / static_cast<double>(kc);
+                    const auto pk = refine(lag * static_cast<double>(K), 2.0 * static_cast<double>(K) * err_per_period + 2.0);
+                    if (pk.second > 0.2 * bv * (1.0 - lag * static_cast<double>(K) / static_cast<double>(N))) {
+                        lag = pk.first / static_cast<double>(K);
+                        kc = K;
+                    } else break;
                 }
                 pri_s = lag / fs;
                 ok = true;
