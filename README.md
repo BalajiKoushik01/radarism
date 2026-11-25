@@ -79,3 +79,19 @@ Built for Rocky Linux 9 (GCC 11.5, C++20, CMake >= 3.25, Qt 6.6).
 - Presets: every setup parameter saved/loaded as flat JSON; the noise seed is part of the preset
 - "Validate Pd (Monte Carlo)": plots theory against measured Pd for the current waveform and detector
 - Optional multi-threaded FFTW: set RADAR_FFT_THREADS=N (needs libfftw3f_threads); ./build/radar_bench measures it
+
+<!-- sigan:begin -->
+## SigAn: radar signal analyser
+
+SigAn is the companion analyser to RadarSim: it loads RadarSim output (HDF5, bin + JSON) and other captures (SigMF, CSV, raw I/Q),
+estimates what the file does not say, detects and tracks targets, and writes an HTML report. It also runs **live** from a
+Keysight or Rohde & Schwarz oscilloscope over LAN, from a raw I/Q stream, or from a built-in simulator.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRADARSIM_BUILD_GUI=ON && cmake --build build -j"$(nproc)"
+./build/sigan_gui          # connect window first; Cancel to open files
+./build/sigan_cli capture.bin --out report.html
+```
+
+Documentation: [docs/sigan/](docs/sigan/README.md) (user guide, live hardware, architecture, roadmap).
+<!-- sigan:end -->

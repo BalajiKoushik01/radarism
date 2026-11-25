@@ -5,3 +5,6 @@ build/
 .vscode/
 .idea/
 *.swp
+build*/
+*.sigan
+*.report.html
