@@ -1571,6 +1571,7 @@ CMakeFiles/sigan_gui.dir/gui_sigan/SigMainWindow.cpp.o: /home/balaji/radarsim/gu
   /usr/include/qt6/QtCore/QObject \
   /usr/include/qt6/QtCore/QPointF \
   /usr/include/qt6/QtCore/QRect \
+  /usr/include/qt6/QtCore/QRegularExpression \
   /usr/include/qt6/QtCore/QSettings \
   /usr/include/qt6/QtCore/QSize \
   /usr/include/qt6/QtCore/QSizeF \
@@ -2373,6 +2374,7 @@ CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o: /home/balaji/radarsim/gui_sigan/m
   /usr/include/poll.h \
   /usr/include/pthread.h \
   /usr/include/qt6/QtCore/QString \
+  /usr/include/qt6/QtCore/QTimer \
   /usr/include/qt6/QtCore/q20functional.h \
   /usr/include/qt6/QtCore/q20memory.h \
   /usr/include/qt6/QtCore/q20type_traits.h \
@@ -2386,6 +2388,7 @@ CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o: /home/balaji/radarsim/gui_sigan/m
   /usr/include/qt6/QtCore/qatomic.h \
   /usr/include/qt6/QtCore/qatomic_cxx11.h \
   /usr/include/qt6/QtCore/qbasicatomic.h \
+  /usr/include/qt6/QtCore/qbasictimer.h \
   /usr/include/qt6/QtCore/qbindingstorage.h \
   /usr/include/qt6/QtCore/qbytearray.h \
   /usr/include/qt6/QtCore/qbytearrayalgorithms.h \
@@ -2478,6 +2481,7 @@ CMakeFiles/sigan_gui.dir/gui_sigan/main.cpp.o: /home/balaji/radarsim/gui_sigan/m
   /usr/include/qt6/QtCore/qtdeprecationmarkers.h \
   /usr/include/qt6/QtCore/qtenvironmentvariables.h \
   /usr/include/qt6/QtCore/qtextstream.h \
+  /usr/include/qt6/QtCore/qtimer.h \
   /usr/include/qt6/QtCore/qtmetamacros.h \
   /usr/include/qt6/QtCore/qtnoop.h \
   /usr/include/qt6/QtCore/qtpreprocessorsupport.h \
@@ -3405,6 +3409,8 @@ sigan_gui_autogen/DMHXEJ42XS/moc_SeriesPlot.cpp:
 /usr/include/qt6/QtCore/QTextStream:
 
 /usr/include/qt6/QtCore/QSettings:
+
+/usr/include/qt6/QtCore/QRegularExpression:
 
 /usr/include/qt6/QtCore/QMimeData:
 

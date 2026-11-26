@@ -159,17 +159,17 @@ sigan_gui: CMakeFiles/sigan_gui.dir/gui_sigan/SigMainWindow.cpp.o
 sigan_gui: CMakeFiles/sigan_gui.dir/gui/SeriesPlot.cpp.o
 sigan_gui: CMakeFiles/sigan_gui.dir/gui/RdPlot.cpp.o
 sigan_gui: CMakeFiles/sigan_gui.dir/build.make
-sigan_gui: /usr/lib64/libQt6OpenGLWidgets.so.6.6.2
+sigan_gui: /usr/lib64/libQt6OpenGLWidgets.so.6.10.3
 sigan_gui: /usr/lib64/libfftw3f.so
 sigan_gui: /usr/lib64/libvolk.so.3.1.2
 sigan_gui: /usr/lib64/libfftw3f_threads.so
 sigan_gui: /usr/lib64/libhdf5.so
-sigan_gui: /usr/lib64/libQt6Widgets.so.6.6.2
-sigan_gui: /usr/lib64/libQt6OpenGL.so.6.6.2
-sigan_gui: /usr/lib64/libQt6Gui.so.6.6.2
-sigan_gui: /usr/lib64/libQt6Core.so.6.6.2
+sigan_gui: /usr/lib64/libQt6Widgets.so.6.10.3
+sigan_gui: /usr/lib64/libQt6OpenGL.so.6.10.3
+sigan_gui: /usr/lib64/libQt6Gui.so.6.10.3
 sigan_gui: /usr/lib64/libGLX.so
 sigan_gui: /usr/lib64/libOpenGL.so
+sigan_gui: /usr/lib64/libQt6Core.so.6.10.3
 sigan_gui: CMakeFiles/sigan_gui.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/balaji/radarsim/build_sigan_gui/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable sigan_gui"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sigan_gui.dir/link.txt --verbose=$(VERBOSE)

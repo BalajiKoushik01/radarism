@@ -277,7 +277,9 @@
   /usr/include/c++/11/pstl/glue_algorithm_defs.h \
   /usr/include/c++/11/pstl/glue_memory_defs.h \
   /usr/include/c++/11/pstl/glue_numeric_defs.h \
+  /usr/include/c++/11/pstl/pstl_config.h \
   /usr/include/c++/11/random \
+  /usr/include/c++/11/ranges \
   /usr/include/c++/11/ratio \
   /usr/include/c++/11/semaphore \
   /usr/include/c++/11/sstream \
@@ -307,6 +309,7 @@
   /usr/include/c++/11/utility \
   /usr/include/c++/11/variant \
   /usr/include/c++/11/vector \
+  /usr/include/c++/11/version \
   /usr/include/c++/11/x86_64-redhat-linux/bits/atomic_word.h \
   /usr/include/c++/11/x86_64-redhat-linux/bits/c++allocator.h \
   /usr/include/c++/11/x86_64-redhat-linux/bits/c++config.h \
@@ -329,9 +332,11 @@
   /usr/include/gnu/stubs.h \
   /usr/include/inttypes.h \
   /usr/include/limits.h \
+  /usr/include/linux/close_range.h \
   /usr/include/linux/errno.h \
   /usr/include/linux/limits.h \
   /usr/include/linux/posix_types.h \
+  /usr/include/linux/sched/types.h \
   /usr/include/linux/stddef.h \
   /usr/include/linux/types.h \
   /usr/include/locale.h \
@@ -340,9 +345,11 @@
   /usr/include/qt6/QtCore/QMetaType \
   /usr/include/qt6/QtCore/QObject \
   /usr/include/qt6/QtCore/QString \
+  /usr/include/qt6/QtCore/q17memory.h \
   /usr/include/qt6/QtCore/q20functional.h \
   /usr/include/qt6/QtCore/q20memory.h \
   /usr/include/qt6/QtCore/q20type_traits.h \
+  /usr/include/qt6/QtCore/q23type_traits.h \
   /usr/include/qt6/QtCore/qalgorithms.h \
   /usr/include/qt6/QtCore/qanystringview.h \
   /usr/include/qt6/QtCore/qarraydata.h \
@@ -360,6 +367,7 @@
   /usr/include/qt6/QtCore/qchar.h \
   /usr/include/qt6/QtCore/qcompare.h \
   /usr/include/qt6/QtCore/qcompare_impl.h \
+  /usr/include/qt6/QtCore/qcomparehelpers.h \
   /usr/include/qt6/QtCore/qcompilerdetection.h \
   /usr/include/qt6/QtCore/qconfig-64.h \
   /usr/include/qt6/QtCore/qconfig.h \
@@ -402,12 +410,14 @@
   /usr/include/qt6/QtCore/qrefcount.h \
   /usr/include/qt6/QtCore/qscopedpointer.h \
   /usr/include/qt6/QtCore/qscopeguard.h \
+  /usr/include/qt6/QtCore/qstdlibdetection.h \
   /usr/include/qt6/QtCore/qstring.h \
   /usr/include/qt6/QtCore/qstringalgorithms.h \
   /usr/include/qt6/QtCore/qstringbuilder.h \
+  /usr/include/qt6/QtCore/qstringconverter.h \
+  /usr/include/qt6/QtCore/qstringconverter_base.h \
   /usr/include/qt6/QtCore/qstringfwd.h \
   /usr/include/qt6/QtCore/qstringlist.h \
-  /usr/include/qt6/QtCore/qstringliteral.h \
   /usr/include/qt6/QtCore/qstringmatcher.h \
   /usr/include/qt6/QtCore/qstringtokenizer.h \
   /usr/include/qt6/QtCore/qstringview.h \
@@ -420,8 +430,11 @@
   /usr/include/qt6/QtCore/qtconfigmacros.h \
   /usr/include/qt6/QtCore/qtcore-config.h \
   /usr/include/qt6/QtCore/qtcoreexports.h \
+  /usr/include/qt6/QtCore/qtcoreglobal.h \
+  /usr/include/qt6/QtCore/qtdeprecationdefinitions.h \
   /usr/include/qt6/QtCore/qtdeprecationmarkers.h \
   /usr/include/qt6/QtCore/qtenvironmentvariables.h \
+  /usr/include/qt6/QtCore/qtformat_impl.h \
   /usr/include/qt6/QtCore/qtmetamacros.h \
   /usr/include/qt6/QtCore/qtnoop.h \
   /usr/include/qt6/QtCore/qtpreprocessorsupport.h \
@@ -435,6 +448,7 @@
   /usr/include/qt6/QtCore/qutf8stringview.h \
   /usr/include/qt6/QtCore/qversiontagging.h \
   /usr/include/qt6/QtCore/qxptype_traits.h \
+  /usr/include/qt6/QtCore/qyieldcpu.h \
   /usr/include/sched.h \
   /usr/include/semaphore.h \
   /usr/include/stdc-predef.h \
@@ -445,6 +459,7 @@
   /usr/include/strings.h \
   /usr/include/sys/cdefs.h \
   /usr/include/sys/select.h \
+  /usr/include/sys/single_threaded.h \
   /usr/include/sys/syscall.h \
   /usr/include/sys/time.h \
   /usr/include/sys/types.h \

@@ -1,10 +1,10 @@
-Start testing: Oct 26 11:36 IST
+Start testing: Nov 26 10:36 IST
 ----------------------------------------------------------
 1/21 Testing: smoke
 1/21 Test: smoke
 Command: "/home/balaji/radarsim/build_sigan_gui/test_smoke"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"smoke" start time: Oct 26 11:36 IST
+"smoke" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -22,19 +22,19 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 
 [----------] 2 tests from Fftw
 [ RUN      ] Fftw.ToneLandsInCorrectBin
-[       OK ] Fftw.ToneLandsInCorrectBin (0 ms)
+[       OK ] Fftw.ToneLandsInCorrectBin (1 ms)
 [ RUN      ] Fftw.ForwardInverseRoundTrip
-[       OK ] Fftw.ForwardInverseRoundTrip (1 ms)
-[----------] 2 tests from Fftw (1 ms total)
+[       OK ] Fftw.ForwardInverseRoundTrip (2 ms)
+[----------] 2 tests from Fftw (4 ms total)
 
 [----------] Global test environment tear-down
-[==========] 4 tests from 3 test suites ran. (1 ms total)
+[==========] 4 tests from 3 test suites ran. (4 ms total)
 [  PASSED  ] 4 tests.
 <end of output>
-Test time =   0.01 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"smoke" end time: Oct 26 11:36 IST
+"smoke" end time: Nov 26 10:36 IST
 "smoke" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -42,7 +42,7 @@ Test Passed.
 2/21 Test: waveforms
 Command: "/home/balaji/radarsim/build_sigan_gui/test_waveforms"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"waveforms" start time: Oct 26 11:36 IST
+"waveforms" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -75,7 +75,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"waveforms" end time: Oct 26 11:36 IST
+"waveforms" end time: Nov 26 10:36 IST
 "waveforms" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -83,7 +83,7 @@ Test Passed.
 3/21 Test: spectral
 Command: "/home/balaji/radarsim/build_sigan_gui/test_spectral"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"spectral" start time: Oct 26 11:36 IST
+"spectral" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -91,16 +91,16 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 3 tests from PhaseNoise
 [ RUN      ] PhaseNoise.WhiteFloorVarianceMatchesTheory
-[       OK ] PhaseNoise.WhiteFloorVarianceMatchesTheory (7 ms)
+[       OK ] PhaseNoise.WhiteFloorVarianceMatchesTheory (11 ms)
 [ RUN      ] PhaseNoise.SpectrumFollowsLeesonShape
 [       OK ] PhaseNoise.SpectrumFollowsLeesonShape (8 ms)
 [ RUN      ] PhaseNoise.ApplyKeepsUnitModulusAndZeroPadding
-[       OK ] PhaseNoise.ApplyKeepsUnitModulusAndZeroPadding (2 ms)
-[----------] 3 tests from PhaseNoise (18 ms total)
+[       OK ] PhaseNoise.ApplyKeepsUnitModulusAndZeroPadding (1 ms)
+[----------] 3 tests from PhaseNoise (22 ms total)
 
 [----------] 2 tests from Psd
 [ RUN      ] Psd.ToneIntegratesToItsPowerAndPeaksAtRightFrequency
-[       OK ] Psd.ToneIntegratesToItsPowerAndPeaksAtRightFrequency (0 ms)
+[       OK ] Psd.ToneIntegratesToItsPowerAndPeaksAtRightFrequency (1 ms)
 [ RUN      ] Psd.WhiteNoiseLevelIsSigmaSquaredOverFs
 [       OK ] Psd.WhiteNoiseLevelIsSigmaSquaredOverFs (5 ms)
 [----------] 2 tests from Psd (6 ms total)
@@ -113,13 +113,13 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] 2 tests from PulsePsd (1 ms total)
 
 [----------] Global test environment tear-down
-[==========] 7 tests from 3 test suites ran. (25 ms total)
+[==========] 7 tests from 3 test suites ran. (30 ms total)
 [  PASSED  ] 7 tests.
 <end of output>
-Test time =   0.03 sec
+Test time =   0.04 sec
 ----------------------------------------------------------
 Test Passed.
-"spectral" end time: Oct 26 11:36 IST
+"spectral" end time: Nov 26 10:36 IST
 "spectral" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -127,7 +127,7 @@ Test Passed.
 4/21 Test: channel
 Command: "/home/balaji/radarsim/build_sigan_gui/test_channel"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"channel" start time: Oct 26 11:36 IST
+"channel" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -150,8 +150,8 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 
 [----------] 1 test from Noise
 [ RUN      ] Noise.PowerMatchesKT0FsF
-[       OK ] Noise.PowerMatchesKT0FsF (52 ms)
-[----------] 1 test from Noise (52 ms total)
+[       OK ] Noise.PowerMatchesKT0FsF (53 ms)
+[----------] 1 test from Noise (53 ms total)
 
 [----------] 2 tests from Radar
 [ RUN      ] Radar.EquationNumericAndRangeFourthPower
@@ -166,13 +166,13 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] 1 test from Geometry (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 10 tests from 4 test suites ran. (54 ms total)
+[==========] 10 tests from 4 test suites ran. (56 ms total)
 [  PASSED  ] 10 tests.
 <end of output>
 Test time =   0.06 sec
 ----------------------------------------------------------
 Test Passed.
-"channel" end time: Oct 26 11:36 IST
+"channel" end time: Nov 26 10:36 IST
 "channel" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -180,7 +180,7 @@ Test Passed.
 5/21 Test: detection
 Command: "/home/balaji/radarsim/build_sigan_gui/test_detection"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"detection" start time: Oct 26 11:36 IST
+"detection" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -188,32 +188,32 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 4 tests from MatchedFilter
 [ RUN      ] MatchedFilter.NoiseFreeIntegerDelayGivesExactPeakAndAmplitude
-[       OK ] MatchedFilter.NoiseFreeIntegerDelayGivesExactPeakAndAmplitude (1 ms)
+[       OK ] MatchedFilter.NoiseFreeIntegerDelayGivesExactPeakAndAmplitude (3 ms)
 [ RUN      ] MatchedFilter.FractionalDelayPeakWithinOneSampleAndLowLoss
-[       OK ] MatchedFilter.FractionalDelayPeakWithinOneSampleAndLowLoss (0 ms)
+[       OK ] MatchedFilter.FractionalDelayPeakWithinOneSampleAndLowLoss (1 ms)
 [ RUN      ] MatchedFilter.NoiseFloorIsPnOverEnergyAndGainIsPulseLength
-[       OK ] MatchedFilter.NoiseFloorIsPnOverEnergyAndGainIsPulseLength (2 ms)
+[       OK ] MatchedFilter.NoiseFloorIsPnOverEnergyAndGainIsPulseLength (3 ms)
 [ RUN      ] MatchedFilter.RejectsLengthMismatch
 [       OK ] MatchedFilter.RejectsLengthMismatch (0 ms)
-[----------] 4 tests from MatchedFilter (4 ms total)
+[----------] 4 tests from MatchedFilter (8 ms total)
 
 [----------] 3 tests from Cfar
 [ RUN      ] Cfar.AlphaFormulaIsExactForTwoCells
 [       OK ] Cfar.AlphaFormulaIsExactForTwoCells (0 ms)
 [ RUN      ] Cfar.FalseAlarmRateMatchesDesignOnIidExponentialPower
-[       OK ] Cfar.FalseAlarmRateMatchesDesignOnIidExponentialPower (9 ms)
+[       OK ] Cfar.FalseAlarmRateMatchesDesignOnIidExponentialPower (10 ms)
 [ RUN      ] Cfar.DetectsTargetAtCorrectRangeEndToEnd
 [       OK ] Cfar.DetectsTargetAtCorrectRangeEndToEnd (1 ms)
-[----------] 3 tests from Cfar (10 ms total)
+[----------] 3 tests from Cfar (12 ms total)
 
 [----------] Global test environment tear-down
-[==========] 7 tests from 2 test suites ran. (14 ms total)
+[==========] 7 tests from 2 test suites ran. (20 ms total)
 [  PASSED  ] 7 tests.
 <end of output>
-Test time =   0.02 sec
+Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"detection" end time: Oct 26 11:36 IST
+"detection" end time: Nov 26 10:36 IST
 "detection" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -221,7 +221,7 @@ Test Passed.
 6/21 Test: pipeline
 Command: "/home/balaji/radarsim/build_sigan_gui/test_pipeline"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"pipeline" start time: Oct 26 11:36 IST
+"pipeline" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -229,18 +229,18 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 6 tests from Pipeline
 [ RUN      ] Pipeline.DetectsTargetAndReturnsImmutableSharedResult
-[       OK ] Pipeline.DetectsTargetAndReturnsImmutableSharedResult (3 ms)
+[       OK ] Pipeline.DetectsTargetAndReturnsImmutableSharedResult (2 ms)
 [ RUN      ] Pipeline.PhaseNoiseChangesRxButNotCleanTxAndStillDetects
-[       OK ] Pipeline.PhaseNoiseChangesRxButNotCleanTxAndStillDetects (4 ms)
+[       OK ] Pipeline.PhaseNoiseChangesRxButNotCleanTxAndStillDetects (5 ms)
 [ RUN      ] Pipeline.CwHasNoRangeProfile
 [       OK ] Pipeline.CwHasNoRangeProfile (0 ms)
 [ RUN      ] Pipeline.IsDeterministicForFixedSeeds
-[       OK ] Pipeline.IsDeterministicForFixedSeeds (4 ms)
+[       OK ] Pipeline.IsDeterministicForFixedSeeds (5 ms)
 [ RUN      ] Pipeline.CancellationAndValidation
 [       OK ] Pipeline.CancellationAndValidation (0 ms)
 [ RUN      ] Pipeline.KeepsImpairedTxOnlyWhenPhaseNoiseEnabled
 [       OK ] Pipeline.KeepsImpairedTxOnlyWhenPhaseNoiseEnabled (4 ms)
-[----------] 6 tests from Pipeline (17 ms total)
+[----------] 6 tests from Pipeline (18 ms total)
 
 [----------] 4 tests from Export
 [ RUN      ] Export.Float32NormalizedRoundTripAndSidecar
@@ -248,19 +248,19 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [ RUN      ] Export.Int16ScalingAndRoundTrip
 [       OK ] Export.Int16ScalingAndRoundTrip (0 ms)
 [ RUN      ] Export.CsvHardLimit
-[       OK ] Export.CsvHardLimit (88 ms)
+[       OK ] Export.CsvHardLimit (91 ms)
 [ RUN      ] Export.Hdf5RoundTripWithMetadata
 [       OK ] Export.Hdf5RoundTripWithMetadata (3 ms)
-[----------] 4 tests from Export (93 ms total)
+[----------] 4 tests from Export (95 ms total)
 
 [----------] Global test environment tear-down
-[==========] 10 tests from 2 test suites ran. (111 ms total)
+[==========] 10 tests from 2 test suites ran. (114 ms total)
 [  PASSED  ] 10 tests.
 <end of output>
 Test time =   0.12 sec
 ----------------------------------------------------------
 Test Passed.
-"pipeline" end time: Oct 26 11:36 IST
+"pipeline" end time: Nov 26 10:36 IST
 "pipeline" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -268,7 +268,7 @@ Test Passed.
 7/21 Test: pyramid
 Command: "/home/balaji/radarsim/build_sigan_gui/test_pyramid"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"pyramid" start time: Oct 26 11:36 IST
+"pyramid" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -276,28 +276,28 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 6 tests from Pyramid
 [ RUN      ] Pyramid.MatchesBruteForceOnManyWindows
-[       OK ] Pyramid.MatchesBruteForceOnManyWindows (1 ms)
+[       OK ] Pyramid.MatchesBruteForceOnManyWindows (3 ms)
 [ RUN      ] Pyramid.SmallAndDegenerateInputs
 [       OK ] Pyramid.SmallAndDegenerateInputs (0 ms)
 [ RUN      ] Pyramid.NarrowSpikesSurviveHeavyDecimation
 [       OK ] Pyramid.NarrowSpikesSurviveHeavyDecimation (0 ms)
 [ RUN      ] Pyramid.ScalesToTenMillionSamples
-[ INFO ] build 9.4 ms, query 0.338 ms per 2000-column frame
-[       OK ] Pyramid.ScalesToTenMillionSamples (79 ms)
+[ INFO ] build 9.9 ms, query 0.366 ms per 2000-column frame
+[       OK ] Pyramid.ScalesToTenMillionSamples (87 ms)
 [ RUN      ] Pyramid.BorrowedStridedViewMatchesBruteForceAndSurvivesMove
 [       OK ] Pyramid.BorrowedStridedViewMatchesBruteForceAndSurvivesMove (0 ms)
 [ RUN      ] Pyramid.OwningPyramidSurvivesMove
 [       OK ] Pyramid.OwningPyramidSurvivesMove (0 ms)
-[----------] 6 tests from Pyramid (82 ms total)
+[----------] 6 tests from Pyramid (92 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 1 test suite ran. (82 ms total)
+[==========] 6 tests from 1 test suite ran. (92 ms total)
 [  PASSED  ] 6 tests.
 <end of output>
-Test time =   0.09 sec
+Test time =   0.10 sec
 ----------------------------------------------------------
 Test Passed.
-"pyramid" end time: Oct 26 11:36 IST
+"pyramid" end time: Nov 26 10:36 IST
 "pyramid" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -305,7 +305,7 @@ Test Passed.
 8/21 Test: passband
 Command: "/home/balaji/radarsim/build_sigan_gui/test_passband"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"passband" start time: Oct 26 11:36 IST
+"passband" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -329,7 +329,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"passband" end time: Oct 26 11:36 IST
+"passband" end time: Nov 26 10:36 IST
 "passband" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -337,7 +337,7 @@ Test Passed.
 9/21 Test: refine
 Command: "/home/balaji/radarsim/build_sigan_gui/test_refine"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"refine" start time: Oct 26 11:36 IST
+"refine" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -369,7 +369,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"refine" end time: Oct 26 11:36 IST
+"refine" end time: Nov 26 10:36 IST
 "refine" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -377,7 +377,7 @@ Test Passed.
 10/21 Test: cpi
 Command: "/home/balaji/radarsim/build_sigan_gui/test_cpi"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"cpi" start time: Oct 26 11:36 IST
+"cpi" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -385,7 +385,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 6 tests from Cpi
 [ RUN      ] Cpi.DopplerPeakAtExpectedRowRangeBinAndUnityPower
-[       OK ] Cpi.DopplerPeakAtExpectedRowRangeBinAndUnityPower (10 ms)
+[       OK ] Cpi.DopplerPeakAtExpectedRowRangeBinAndUnityPower (5 ms)
 [ RUN      ] Cpi.StationaryTargetLandsOnZeroDopplerRow
 [       OK ] Cpi.StationaryTargetLandsOnZeroDopplerRow (4 ms)
 [ RUN      ] Cpi.FastTargetFoldsToApparentDopplerAndIsFlagged
@@ -396,7 +396,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [       OK ] Cpi.DetectorReportsTargetDopplerVelocityAndRange (4 ms)
 [ RUN      ] Cpi.ValidationAndCancellation
 [       OK ] Cpi.ValidationAndCancellation (0 ms)
-[----------] 6 tests from Cpi (28 ms total)
+[----------] 6 tests from Cpi (24 ms total)
 
 [----------] 2 tests from Cfar2d
 [ RUN      ] Cfar2d.FalseAlarmCountMatchesDesignOnIidExponentialMap
@@ -406,13 +406,13 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] 2 tests from Cfar2d (2 ms total)
 
 [----------] Global test environment tear-down
-[==========] 8 tests from 2 test suites ran. (31 ms total)
+[==========] 8 tests from 2 test suites ran. (26 ms total)
 [  PASSED  ] 8 tests.
 <end of output>
-Test time =   0.04 sec
+Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"cpi" end time: Oct 26 11:36 IST
+"cpi" end time: Nov 26 10:36 IST
 "cpi" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -420,7 +420,7 @@ Test Passed.
 11/21 Test: montecarlo
 Command: "/home/balaji/radarsim/build_sigan_gui/test_montecarlo"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"montecarlo" start time: Oct 26 11:36 IST
+"montecarlo" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -430,28 +430,28 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [ RUN      ] Theory.MarcumQ1KnownValuesAndLimits
 [       OK ] Theory.MarcumQ1KnownValuesAndLimits (0 ms)
 [ RUN      ] Theory.PdAtZeroSnrIsPfaAndAlbersheimAgreesWithMarcum
-[       OK ] Theory.PdAtZeroSnrIsPfaAndAlbersheimAgreesWithMarcum (0 ms)
-[----------] 2 tests from Theory (0 ms total)
+[       OK ] Theory.PdAtZeroSnrIsPfaAndAlbersheimAgreesWithMarcum (1 ms)
+[----------] 2 tests from Theory (1 ms total)
 
 [----------] 4 tests from MonteCarlo
 [ RUN      ] MonteCarlo.NoiseOnlyFalseAlarmRateMatchesDesign
-[       OK ] MonteCarlo.NoiseOnlyFalseAlarmRateMatchesDesign (30 ms)
+[       OK ] MonteCarlo.NoiseOnlyFalseAlarmRateMatchesDesign (35 ms)
 [ RUN      ] MonteCarlo.PdCurveMatchesMarcumUnweighted
-[       OK ] MonteCarlo.PdCurveMatchesMarcumUnweighted (356 ms)
+[       OK ] MonteCarlo.PdCurveMatchesMarcumUnweighted (352 ms)
 [ RUN      ] MonteCarlo.PdCurveMatchesMarcumWithHammingWeighting
-[       OK ] MonteCarlo.PdCurveMatchesMarcumWithHammingWeighting (253 ms)
+[       OK ] MonteCarlo.PdCurveMatchesMarcumWithHammingWeighting (250 ms)
 [ RUN      ] MonteCarlo.ValidationAndCancellation
 [       OK ] MonteCarlo.ValidationAndCancellation (1 ms)
-[----------] 4 tests from MonteCarlo (643 ms total)
+[----------] 4 tests from MonteCarlo (639 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 2 test suites ran. (643 ms total)
+[==========] 6 tests from 2 test suites ran. (641 ms total)
 [  PASSED  ] 6 tests.
 <end of output>
 Test time =   0.65 sec
 ----------------------------------------------------------
 Test Passed.
-"montecarlo" end time: Oct 26 11:36 IST
+"montecarlo" end time: Nov 26 10:36 IST
 "montecarlo" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -459,7 +459,7 @@ Test Passed.
 12/21 Test: cfar_neff
 Command: "/home/balaji/radarsim/build_sigan_gui/test_cfar_neff"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"cfar_neff" start time: Oct 26 11:36 IST
+"cfar_neff" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -473,17 +473,17 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [ RUN      ] CfarNeff.AlphaGrowsAsEffectiveCellsShrink
 [       OK ] CfarNeff.AlphaGrowsAsEffectiveCellsShrink (0 ms)
 [ RUN      ] CfarNeff.CorrelationAwareThresholdRestoresDesignFalseAlarmRate
-[       OK ] CfarNeff.CorrelationAwareThresholdRestoresDesignFalseAlarmRate (212 ms)
-[----------] 4 tests from CfarNeff (213 ms total)
+[       OK ] CfarNeff.CorrelationAwareThresholdRestoresDesignFalseAlarmRate (225 ms)
+[----------] 4 tests from CfarNeff (226 ms total)
 
 [----------] Global test environment tear-down
-[==========] 4 tests from 1 test suite ran. (213 ms total)
+[==========] 4 tests from 1 test suite ran. (226 ms total)
 [  PASSED  ] 4 tests.
 <end of output>
-Test time =   0.22 sec
+Test time =   0.23 sec
 ----------------------------------------------------------
 Test Passed.
-"cfar_neff" end time: Oct 26 11:36 IST
+"cfar_neff" end time: Nov 26 10:36 IST
 "cfar_neff" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -491,7 +491,7 @@ Test Passed.
 13/21 Test: awg
 Command: "/home/balaji/radarsim/build_sigan_gui/test_awg"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"awg" start time: Oct 26 11:36 IST
+"awg" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -523,7 +523,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"awg" end time: Oct 26 11:36 IST
+"awg" end time: Nov 26 10:36 IST
 "awg" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -531,7 +531,7 @@ Test Passed.
 14/21 Test: impairments
 Command: "/home/balaji/radarsim/build_sigan_gui/test_impairments"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"impairments" start time: Oct 26 11:36 IST
+"impairments" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -545,23 +545,23 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [ RUN      ] Impairments.DcOffsetShiftsTheMean
 [       OK ] Impairments.DcOffsetShiftsTheMean (12 ms)
 [ RUN      ] Impairments.AdcNoiseIsLsbSquaredOver12
-[       OK ] Impairments.AdcNoiseIsLsbSquaredOver12 (54 ms)
+[       OK ] Impairments.AdcNoiseIsLsbSquaredOver12 (55 ms)
 [ RUN      ] Impairments.ClippingFractionMatchesTheGaussianTail
-[       OK ] Impairments.ClippingFractionMatchesTheGaussianTail (30 ms)
+[       OK ] Impairments.ClippingFractionMatchesTheGaussianTail (31 ms)
 [ RUN      ] Impairments.AutoFullScaleNeverClipsAndErrorIsHalfLsb
 [       OK ] Impairments.AutoFullScaleNeverClipsAndErrorIsHalfLsb (5 ms)
 [ RUN      ] Impairments.ValidationAndPipeline
 [       OK ] Impairments.ValidationAndPipeline (2 ms)
-[----------] 7 tests from Impairments (106 ms total)
+[----------] 7 tests from Impairments (107 ms total)
 
 [----------] Global test environment tear-down
-[==========] 7 tests from 1 test suite ran. (106 ms total)
+[==========] 7 tests from 1 test suite ran. (107 ms total)
 [  PASSED  ] 7 tests.
 <end of output>
 Test time =   0.11 sec
 ----------------------------------------------------------
 Test Passed.
-"impairments" end time: Oct 26 11:36 IST
+"impairments" end time: Nov 26 10:36 IST
 "impairments" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -569,7 +569,7 @@ Test Passed.
 15/21 Test: targets
 Command: "/home/balaji/radarsim/build_sigan_gui/test_targets"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"targets" start time: Oct 26 11:36 IST
+"targets" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -577,23 +577,23 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 4 tests from Targets
 [ RUN      ] Targets.TwoTargetsAreBothDetected
-[       OK ] Targets.TwoTargetsAreBothDetected (2 ms)
+[       OK ] Targets.TwoTargetsAreBothDetected (3 ms)
 [ RUN      ] Targets.RelativeLevelIsRespected
 [       OK ] Targets.RelativeLevelIsRespected (1 ms)
 [ RUN      ] Targets.ValidationMessagesNameTheTarget
 [       OK ] Targets.ValidationMessagesNameTheTarget (0 ms)
 [ RUN      ] Targets.CpiShowsBothTargetsAtTheirDopplersAndRanges
-[       OK ] Targets.CpiShowsBothTargetsAtTheirDopplersAndRanges (4 ms)
-[----------] 4 tests from Targets (8 ms total)
+[       OK ] Targets.CpiShowsBothTargetsAtTheirDopplersAndRanges (5 ms)
+[----------] 4 tests from Targets (9 ms total)
 
 [----------] Global test environment tear-down
-[==========] 4 tests from 1 test suite ran. (8 ms total)
+[==========] 4 tests from 1 test suite ran. (9 ms total)
 [  PASSED  ] 4 tests.
 <end of output>
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"targets" end time: Oct 26 11:36 IST
+"targets" end time: Nov 26 10:36 IST
 "targets" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -601,7 +601,7 @@ Test Passed.
 16/21 Test: cpi_refine
 Command: "/home/balaji/radarsim/build_sigan_gui/test_cpi_refine"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"cpi_refine" start time: Oct 26 11:36 IST
+"cpi_refine" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -626,7 +626,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"cpi_refine" end time: Oct 26 11:36 IST
+"cpi_refine" end time: Nov 26 10:36 IST
 "cpi_refine" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -634,7 +634,7 @@ Test Passed.
 17/21 Test: preset
 Command: "/home/balaji/radarsim/build_sigan_gui/test_preset"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"preset" start time: Oct 26 11:36 IST
+"preset" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -658,7 +658,7 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"preset" end time: Oct 26 11:36 IST
+"preset" end time: Nov 26 10:36 IST
 "preset" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -666,7 +666,7 @@ Test Passed.
 18/21 Test: fft_threads
 Command: "/home/balaji/radarsim/build_sigan_gui/test_fft_threads"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"fft_threads" start time: Oct 26 11:36 IST
+"fft_threads" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -674,17 +674,17 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 1 test from FftThreads
 [ RUN      ] FftThreads.LargeToneLandsInTheRightBinAndRoundTrips
-[       OK ] FftThreads.LargeToneLandsInTheRightBinAndRoundTrips (20 ms)
-[----------] 1 test from FftThreads (20 ms total)
+[       OK ] FftThreads.LargeToneLandsInTheRightBinAndRoundTrips (21 ms)
+[----------] 1 test from FftThreads (21 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (20 ms total)
+[==========] 1 test from 1 test suite ran. (21 ms total)
 [  PASSED  ] 1 test.
 <end of output>
 Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"fft_threads" end time: Oct 26 11:36 IST
+"fft_threads" end time: Nov 26 10:36 IST
 "fft_threads" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -692,7 +692,7 @@ Test Passed.
 19/21 Test: peak_detect
 Command: "/home/balaji/radarsim/build_sigan_gui/test_peak_detect"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"peak_detect" start time: Oct 26 11:36 IST
+"peak_detect" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -700,25 +700,25 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [----------] Global test environment set-up.
 [----------] 5 tests from PeakDetect
 [ RUN      ] PeakDetect.FindsPeaksStrongestFirstWithSubBinRange
-[       OK ] PeakDetect.FindsPeaksStrongestFirstWithSubBinRange (0 ms)
+[       OK ] PeakDetect.FindsPeaksStrongestFirstWithSubBinRange (1 ms)
 [ RUN      ] PeakDetect.NonMaximumSuppressionHonoursTheSeparation
-[       OK ] PeakDetect.NonMaximumSuppressionHonoursTheSeparation (0 ms)
+[       OK ] PeakDetect.NonMaximumSuppressionHonoursTheSeparation (1 ms)
 [ RUN      ] PeakDetect.TheStrongestPeakIsReportedEvenBelowTheThreshold
 [       OK ] PeakDetect.TheStrongestPeakIsReportedEvenBelowTheThreshold (0 ms)
 [ RUN      ] PeakDetect.SeparationFollowsTheCompressedPulseWidth
 [       OK ] PeakDetect.SeparationFollowsTheCompressedPulseWidth (0 ms)
 [ RUN      ] PeakDetect.EndToEndRangeOfASimulatedTarget
-[       OK ] PeakDetect.EndToEndRangeOfASimulatedTarget (2 ms)
-[----------] 5 tests from PeakDetect (4 ms total)
+[       OK ] PeakDetect.EndToEndRangeOfASimulatedTarget (6 ms)
+[----------] 5 tests from PeakDetect (10 ms total)
 
 [----------] Global test environment tear-down
-[==========] 5 tests from 1 test suite ran. (4 ms total)
+[==========] 5 tests from 1 test suite ran. (10 ms total)
 [  PASSED  ] 5 tests.
 <end of output>
-Test time =   0.01 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"peak_detect" end time: Oct 26 11:36 IST
+"peak_detect" end time: Nov 26 10:36 IST
 "peak_detect" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -726,7 +726,7 @@ Test Passed.
 20/21 Test: sigan
 Command: "/home/balaji/radarsim/build_sigan_gui/test_sigan"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"sigan" start time: Oct 26 11:36 IST
+"sigan" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
@@ -745,16 +745,16 @@ Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/s
 [       OK ] SigAn.CpiMapOnly (5 ms)
 [ RUN      ] SigAn.UnitsAreHonest
 [       OK ] SigAn.UnitsAreHonest (0 ms)
-[----------] 6 tests from SigAn (115 ms total)
+[----------] 6 tests from SigAn (116 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 1 test suite ran. (115 ms total)
+[==========] 6 tests from 1 test suite ran. (116 ms total)
 [  PASSED  ] 6 tests.
 <end of output>
 Test time =   0.12 sec
 ----------------------------------------------------------
 Test Passed.
-"sigan" end time: Oct 26 11:36 IST
+"sigan" end time: Nov 26 10:36 IST
 "sigan" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -762,44 +762,44 @@ Test Passed.
 21/21 Test: sigan_live
 Command: "/home/balaji/radarsim/build_sigan_gui/test_live"
 Directory: /home/balaji/radarsim/build_sigan_gui
-"sigan_live" start time: Oct 26 11:36 IST
+"sigan_live" start time: Nov 26 10:36 IST
 Output:
 ----------------------------------------------------------
 Running main() from /builddir/build/BUILD/googletest-release-1.11.0/googletest/src/gtest_main.cc
-[==========] Running 6 tests from 1 test suite.
+[==========] Running 10 tests from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 6 tests from Live
+[----------] 10 tests from Live
 [ RUN      ] Live.TrackerConfirmsAndCoasts
 [       OK ] Live.TrackerConfirmsAndCoasts (0 ms)
 [ RUN      ] Live.SimulatorEngineFindsAndTracksTargets
-[       OK ] Live.SimulatorEngineFindsAndTracksTargets (538 ms)
+[       OK ] Live.SimulatorEngineFindsAndTracksTargets (543 ms)
 [ RUN      ] Live.KeysightScopeOverLoopback
 [       OK ] Live.KeysightScopeOverLoopback (71 ms)
 [ RUN      ] Live.RohdeSchwarzScopeOverLoopback
 [       OK ] Live.RohdeSchwarzScopeOverLoopback (71 ms)
 [ RUN      ] Live.TcpIqStreamRelativeRange
-/home/balaji/radarsim/tests/test_live.cpp:147: Failure
-Value of: strong
-  Actual: false
-Expected: true
-[  FAILED  ] Live.TcpIqStreamRelativeRange (851 ms)
+[       OK ] Live.TcpIqStreamRelativeRange (828 ms)
 [ RUN      ] Live.ConnectFailureReportsError
 [       OK ] Live.ConnectFailureReportsError (41 ms)
-[----------] 6 tests from Live (1575 ms total)
+[ RUN      ] Live.TektronixAndRigolScopesOverLoopback
+[       OK ] Live.TektronixAndRigolScopesOverLoopback (144 ms)
+[ RUN      ] Live.ClassifiesInstrumentsFromIdn
+[       OK ] Live.ClassifiesInstrumentsFromIdn (0 ms)
+[ RUN      ] Live.DiscoveryFindsAndIdentifiesMockInstrument
+[       OK ] Live.DiscoveryFindsAndIdentifiesMockInstrument (1 ms)
+[ RUN      ] Live.RtlTcpHandshakeAndStream
+[       OK ] Live.RtlTcpHandshakeAndStream (863 ms)
+[----------] 10 tests from Live (2566 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 1 test suite ran. (1575 ms total)
-[  PASSED  ] 5 tests.
-[  FAILED  ] 1 test, listed below:
-[  FAILED  ] Live.TcpIqStreamRelativeRange
-
- 1 FAILED TEST
+[==========] 10 tests from 1 test suite ran. (2566 ms total)
+[  PASSED  ] 10 tests.
 <end of output>
-Test time =   1.59 sec
+Test time =   2.59 sec
 ----------------------------------------------------------
-Test Failed.
-"sigan_live" end time: Oct 26 11:36 IST
-"sigan_live" time elapsed: 00:00:01
+Test Passed.
+"sigan_live" end time: Nov 26 10:36 IST
+"sigan_live" time elapsed: 00:00:02
 ----------------------------------------------------------
 
-End testing: Oct 26 11:36 IST
+End testing: Nov 26 10:36 IST

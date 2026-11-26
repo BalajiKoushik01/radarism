@@ -1,7 +1,7 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'SeriesPlot.h'
 **
-** Created by: The Qt Meta Object Compiler version 68 (Qt 6.6.2)
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.3)
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
@@ -9,19 +9,16 @@
 #include "../../../gui/SeriesPlot.h"
 #include <QtCore/qmetatype.h>
 
-#if __has_include(<QtCore/qtmochelpers.h>)
 #include <QtCore/qtmochelpers.h>
-#else
-QT_BEGIN_MOC_NAMESPACE
-#endif
-
 
 #include <memory>
 
+
+#include <QtCore/qxptype_traits.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'SeriesPlot.h' doesn't include <QObject>."
-#elif Q_MOC_OUTPUT_REVISION != 68
-#error "This file was generated using the moc from 6.6.2. It"
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.3. It"
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -34,63 +31,41 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-
-#ifdef QT_MOC_HAS_STRINGDATA
-struct qt_meta_stringdata_CLASSSeriesPlotENDCLASS_t {};
-constexpr auto qt_meta_stringdata_CLASSSeriesPlotENDCLASS = QtMocHelpers::stringData(
-    "SeriesPlot"
-);
-#else  // !QT_MOC_HAS_STRING_DATA
-struct qt_meta_stringdata_CLASSSeriesPlotENDCLASS_t {
-    uint offsetsAndSizes[2];
-    char stringdata0[11];
-};
-#define QT_MOC_LITERAL(ofs, len) \
-    uint(sizeof(qt_meta_stringdata_CLASSSeriesPlotENDCLASS_t::offsetsAndSizes) + ofs), len 
-Q_CONSTINIT static const qt_meta_stringdata_CLASSSeriesPlotENDCLASS_t qt_meta_stringdata_CLASSSeriesPlotENDCLASS = {
-    {
-        QT_MOC_LITERAL(0, 10)   // "SeriesPlot"
-    },
-    "SeriesPlot"
-};
-#undef QT_MOC_LITERAL
-#endif // !QT_MOC_HAS_STRING_DATA
+struct qt_meta_tag_ZN10SeriesPlotE_t {};
 } // unnamed namespace
 
-Q_CONSTINIT static const uint qt_meta_data_CLASSSeriesPlotENDCLASS[] = {
+template <> constexpr inline auto SeriesPlot::qt_create_metaobjectdata<qt_meta_tag_ZN10SeriesPlotE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "SeriesPlot"
+    };
 
- // content:
-      12,       // revision
-       0,       // classname
-       0,    0, // classinfo
-       0,    0, // methods
-       0,    0, // properties
-       0,    0, // enums/sets
-       0,    0, // constructors
-       0,       // flags
-       0,       // signalCount
-
-       0        // eod
-};
-
+    QtMocHelpers::UintData qt_methods {
+    };
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+    };
+    return QtMocHelpers::metaObjectData<SeriesPlot, qt_meta_tag_ZN10SeriesPlotE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
 Q_CONSTINIT const QMetaObject SeriesPlot::staticMetaObject = { {
     QMetaObject::SuperData::link<QOpenGLWidget::staticMetaObject>(),
-    qt_meta_stringdata_CLASSSeriesPlotENDCLASS.offsetsAndSizes,
-    qt_meta_data_CLASSSeriesPlotENDCLASS,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN10SeriesPlotE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN10SeriesPlotE_t>.data,
     qt_static_metacall,
     nullptr,
-    qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSSeriesPlotENDCLASS_t,
-        // Q_OBJECT / Q_GADGET
-        QtPrivate::TypeAndForceComplete<SeriesPlot, std::true_type>
-    >,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN10SeriesPlotE_t>.metaTypes,
     nullptr
 } };
 
 void SeriesPlot::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    (void)_o;
-    (void)_id;
+    auto *_t = static_cast<SeriesPlot *>(_o);
+    (void)_t;
     (void)_c;
+    (void)_id;
     (void)_a;
 }
 
@@ -102,7 +77,7 @@ const QMetaObject *SeriesPlot::metaObject() const
 void *SeriesPlot::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_meta_stringdata_CLASSSeriesPlotENDCLASS.stringdata0))
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN10SeriesPlotE_t>.strings))
         return static_cast<void*>(this);
     if (!strcmp(_clname, "QOpenGLFunctions"))
         return static_cast< QOpenGLFunctions*>(this);
