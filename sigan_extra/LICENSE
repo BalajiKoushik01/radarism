@@ -1,0 +1,15 @@
+Copyright (c) 2026 GVB Tech Solutions. All rights reserved.
+
+This software and its source code are proprietary. No licence is granted to use, copy, modify,
+merge, publish, distribute, sublicense or sell this software or any part of it, except under a
+written agreement signed by GVB Tech Solutions.
+
+Viewing the source on a public hosting service does not grant any of these rights.
+
+Third-party components remain under their own licences (see docs/sigan/THIRD_PARTY.md).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE USE OF THE SOFTWARE. Instrument control and measurement results must be verified by
+the operator; the software is not certified for safety-critical use.

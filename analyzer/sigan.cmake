@@ -32,7 +32,7 @@ if(RADARSIM_BUILD_GUI)
     gui_sigan/main.cpp gui_sigan/SigMainWindow.cpp gui_sigan/SigMainWindow.h gui_sigan/AnalysisData.h gui_sigan/LiveDialog.h
     gui/SeriesPlot.cpp gui/SeriesPlot.h gui/RdPlot.cpp gui/RdPlot.h gui/CpiData.h)
   target_include_directories(sigan_gui PRIVATE gui gui_sigan)
-  target_compile_definitions(sigan_gui PRIVATE SIGAN_VERSION="0.2.0")
+  target_compile_definitions(sigan_gui PRIVATE SIGAN_VERSION="0.3.0")
   target_link_libraries(sigan_gui PRIVATE sigan Qt6::Widgets Qt6::OpenGLWidgets)
   install(TARGETS sigan_gui RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
   install(FILES packaging/sigan.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

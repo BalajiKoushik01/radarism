@@ -295,18 +295,26 @@ private:
         ProcResult res = analyze(*cap, opt);
 
         if (!trig && !res.peaks.empty()) {
-            // stream: avoid pulses split by the window's segment boundary, then pin the strongest return to ref_range_m
-            const double Ns = static_cast<double>(res.Ns), n = static_cast<double>(res.n_pulse);
-            const double pos = static_cast<double>(res.peaks[0].bin);
-            if ((pos < n || pos + n > Ns) && locked_) {
-                std::lock_guard<std::mutex> lk(m_);
-                shift_ = (shift_ + static_cast<std::size_t>(Ns / 2.0)) % std::max<std::size_t>(1, static_cast<std::size_t>(Ns));
+            // stream: a free-running capture is cut at an arbitrary point of the PRI. Re-cut it so the strongest return sits in the middle of the
+            // segment (no target pair is split by the segment edge), then pin that return to ref_range_m.
+            const double Ns = static_cast<double>(res.Ns);
+            const double off = res.peaks[0].bin_refined - Ns / 2.0;
+            if (std::fabs(off) > 0.1 * Ns) {
+                const std::size_t drop = static_cast<std::size_t>(off > 0 ? off : off + Ns);
+                if (drop + 4 * static_cast<std::size_t>(Ns) < cap->rx.size()) {
+                    cap->rx.erase(cap->rx.begin(), cap->rx.begin() + static_cast<std::ptrdiff_t>(drop));
+                    res = analyze(*cap, opt);
+                }
             }
+        }
+        if (!trig && !res.peaks.empty()) {
+            const double Ns = static_cast<double>(res.Ns);
+            (void)Ns;
             const double binM = radar::kSpeedOfLight / (2.0 * fs);
             const double delta = res.peaks[0].bin_refined - cfg.ref_range_m / binM;
-            const double L = Ns * binM;
-            auto wrap_r = [&](double r) { double x = std::fmod(r - delta * binM, L); return x < 0 ? x + L : x; };
-            auto wrap_b = [&](double b) { double x = std::fmod(b - delta, Ns); return x < 0 ? x + Ns : x; };
+            // relative ranges are NOT wrapped: the strongest return sits at ref_range_m, returns before it (earlier in the PRI) are negative
+            auto wrap_r = [&](double r) { return r - delta * binM; };
+            auto wrap_b = [&](double b) { return b - delta; };
             for (auto& p : res.peaks) { p.range_m = wrap_r(p.range_m); p.bin_refined = wrap_b(p.bin_refined); }
             for (auto& p : res.cfar_dets) { p.range_m = wrap_r(p.range_m); p.bin_refined = wrap_b(p.bin_refined); }
             for (auto& d : res.rd_dets) d.range_m = wrap_r(d.range_m);

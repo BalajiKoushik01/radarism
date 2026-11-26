@@ -5,9 +5,9 @@ It is C++20 with a Qt6 GUI, runs on Linux (developed on Rocky Linux 9), and reus
 
 | | |
 |---|---|
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Inputs | RadarSim HDF5, binary + JSON sidecar, SigMF, CSV, raw I/Q (cf32, ci16, ci8, cu8) |
-| Live sources | Keysight and Rohde & Schwarz oscilloscopes / digitizers over LAN (SCPI), raw I/Q streams (TCP, file, pipe), built-in simulator |
+| Live sources | Keysight, Rohde & Schwarz, Tektronix and Rigol oscilloscopes (LAN or USB, SCPI), RTL-SDR (rtl_tcp), raw I/Q streams (TCP, file, pipe), built-in simulator; network scan and auto-detection |
 | Output | GUI plots, HTML report (inline SVG plots, optional screenshots), JSON, session files |
 
 ## What it does
@@ -44,12 +44,12 @@ More: [User guide](USER_GUIDE.md) · [Live hardware](LIVE.md) · [Architecture](
 | `sigan_cli` | Batch analysis, writes an HTML report and optional JSON |
 | `sigan_live_cli` | Headless live analysis, one line per frame (good for bring-up) |
 | `sigan_demo` | Writes sample captures (single pulse, LFM burst, Barker burst, CPI map) |
-| `test_sigan`, `test_live` | GoogleTest suites (6 offline cases, 6 live cases) |
+| `test_sigan`, `test_live` | GoogleTest suites (6 offline cases, 12 live cases) |
 
 ## Status and honest limits
 
-- Verified: offline analysis on RadarSim output and synthetic bursts; live pipeline against a built-in simulator, a **mock** SCPI scope (Keysight and R&S command sets) and a TCP I/Q stream.
-- **Not yet verified on real instruments.** The SCPI command sets were written from vendor manuals. Expect to adjust on first contact; the transcript log (`--log`) shows exactly what the instrument said.
+- Verified: offline analysis on RadarSim output and synthetic bursts; live pipeline against a built-in simulator, **mock** instruments (Keysight, R&S, Tektronix and Rigol command sets, rtl_tcp) and a TCP I/Q stream.
+- **Not yet verified on real instruments.** The command sets were written from vendor manuals. Expect to adjust on first contact; the transcript log (`--log`) shows exactly what the instrument said.
 - A signal generator only outputs signals. To analyse live you need a capture device (scope, signal analyser in I/Q mode, SDR, digitizer) on its output.
 - A free-running I/Q stream has no trigger, so ranges are *relative* (the strongest return is pinned to 0 m). Absolute range needs a triggered scope.
 - Not built yet: RCS-based classification, generator control, licensing. See the [roadmap](ROADMAP.md).

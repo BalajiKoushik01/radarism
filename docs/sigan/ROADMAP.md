@@ -12,7 +12,7 @@ Ordered by value for the first real-hardware use.
 5. Record and replay of live sessions (store frames, review offline).
 6. More waveforms: FMCW, stepped frequency, phase-coded beyond Barker, with the matching processing chain.
 7. Track history plot (range vs time, PPI/scope-style display).
-8. Spectrum-analyser and SDR native profiles (VSA / FSW I/Q export, SoapySDR).
+8. Spectrum-analyser I/Q capture (Keysight VSA / PXA, R&S FSW I/Q), native SoapySDR / UHD drivers, HiSLIP and VXI-11 transports, Siglent scopes.
 9. Plugin API for custom detectors and exporters.
 
 ## Productising

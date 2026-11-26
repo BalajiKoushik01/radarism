@@ -6,6 +6,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <functional>
 #include <memory>
 #include <string>
 #include <thread>
@@ -89,10 +90,12 @@ struct StreamSpec {
     StreamKind kind = StreamKind::TcpConnect;
     std::string host = "127.0.0.1", path;
     int port = 5555;
+    std::string name;               // display name (empty = "I/Q stream")
     std::string format = "cf32";    // cf32, ci16, ci8, cu8
     double fs = 0.0, fc = 0.0;
     double scale = 1.0;             // stored = original * scale (ci16 from SDRs: leave 1, amplitude is then in counts)
     std::size_t block_samples = 1u << 16;
+    std::function<bool(Transport&, std::string&)> on_open;   // device handshake after connecting (e.g. rtl_tcp)
 };
 
 class StreamSource : public Source {
@@ -106,12 +109,14 @@ public:
             case StreamKind::TcpListen: t_ = tcp_accept_one(spec_.port, 30000, err); break;
             case StreamKind::Path: t_ = open_path(spec_.path, false, err); break;
         }
-        return t_ != nullptr;
+        if (!t_) return false;
+        if (spec_.on_open && !spec_.on_open(*t_, err)) return false;
+        return true;
     }
     void close() override { if (t_) t_->close(); }
     SourceInfo info() const override {
         SourceInfo i;
-        i.name = "I/Q stream";
+        i.name = spec_.name.empty() ? "I/Q stream" : spec_.name;
         i.detail = spec_.kind == StreamKind::Path ? spec_.path : (spec_.kind == StreamKind::TcpConnect ? spec_.host + ":" + std::to_string(spec_.port) : "listening on port " + std::to_string(spec_.port));
         i.detail += ", " + spec_.format;
         i.fs = spec_.fs; i.fc = spec_.fc; i.triggered = false;
@@ -157,7 +162,7 @@ private:
 };
 
 // ---------------------------------------------------------------- SCPI oscilloscope
-enum class ScopeProfile { Keysight, RohdeSchwarz };
+enum class ScopeProfile { Keysight, RohdeSchwarz, Tektronix, Rigol };
 
 struct ScopeSpec {
     std::string host = "192.168.0.10", usb_path;   // usb_path e.g. /dev/usbtmc0 (Linux usbtmc driver); empty = LAN
@@ -181,19 +186,31 @@ public:
         std::string id;
         if (!c_->query("*IDN?", id, 5000, err)) { err = "the instrument did not answer *IDN?: " + err; return false; }
         idn_ = id;
-        if (spec_.profile == ScopeProfile::Keysight) {
-            if (!c_->send(":WAVeform:FORMat WORD", err) || !c_->send(":WAVeform:BYTeorder LSBFirst", err) || !c_->send(":WAVeform:POINts:MODE RAW", err)) return false;
-            if (spec_.points > 0 && !c_->send(":WAVeform:POINts " + std::to_string(spec_.points), err)) return false;
-        } else {
-            if (!c_->send("FORMat:DATA REAL,32", err) || !c_->send("FORMat:BORDer LSBFirst", err)) return false;
-            if (spec_.points > 0 && !c_->send("ACQuire:POINts:VALue " + std::to_string(spec_.points), err)) return false;
+        switch (spec_.profile) {
+            case ScopeProfile::Keysight:
+                if (!c_->send(":WAVeform:FORMat WORD", err) || !c_->send(":WAVeform:BYTeorder LSBFirst", err) || !c_->send(":WAVeform:POINts:MODE RAW", err)) return false;
+                if (spec_.points > 0 && !c_->send(":WAVeform:POINts " + std::to_string(spec_.points), err)) return false;
+                break;
+            case ScopeProfile::RohdeSchwarz:
+                if (!c_->send("FORMat:DATA REAL,32", err) || !c_->send("FORMat:BORDer LSBFirst", err)) return false;
+                if (spec_.points > 0 && !c_->send("ACQuire:POINts:VALue " + std::to_string(spec_.points), err)) return false;
+                break;
+            case ScopeProfile::Tektronix:
+                if (!c_->send("HEADer OFF", err) || !c_->send("DATa:ENCdg SRIbinary", err) || !c_->send("WFMOutpre:BYT_Or LSB", err) ||
+                    !c_->send("DATa:WIDth 2", err))
+                    return false;
+                break;
+            case ScopeProfile::Rigol:
+                if (!c_->send(":WAVeform:MODE RAW", err) || !c_->send(":WAVeform:FORMat WORD", err)) return false;
+                if (spec_.points > 0 && !c_->send(":WAVeform:POINts " + std::to_string(spec_.points), err)) return false;
+                break;
         }
         return true;
     }
     void close() override { if (c_) c_->close(); }
     SourceInfo info() const override {
         SourceInfo i;
-        i.name = "Oscilloscope";
+        i.name = spec_.profile == ScopeProfile::Keysight ? "Keysight scope" : spec_.profile == ScopeProfile::RohdeSchwarz ? "R&S scope" : spec_.profile == ScopeProfile::Tektronix ? "Tektronix scope" : "Rigol scope";
         i.detail = idn_.empty() ? (spec_.usb_path.empty() ? spec_.host : spec_.usb_path) : idn_;
         i.fc = spec_.fc; i.triggered = true;
         i.fs = last_fs_;
@@ -204,7 +221,59 @@ public:
         const int chans[2] = {spec_.ch_i, spec_.ch_q};
         const int nch = spec_.ch_q > 0 ? 2 : 1;
         double fs = 0.0;
-        if (spec_.profile == ScopeProfile::Keysight) {
+        if (spec_.profile == ScopeProfile::Tektronix) {
+            if (!c_->send("ACQuire:STOPAfter SEQuence", err) || !c_->send("ACQuire:STATE RUN", err)) return false;
+            std::string r;
+            if (!c_->query("*OPC?", r, spec_.timeout_ms, err)) return false;
+            if (!c_->query("HORizontal:RECOrdlength?", r, spec_.timeout_ms, err)) return false;
+            const long rl = std::strtol(r.c_str(), nullptr, 10);
+            for (int k = 0; k < nch; ++k) {
+                if (!c_->send("DATa:SOUrce CH" + std::to_string(chans[k]), err) || !c_->send("DATa:STARt 1", err)) return false;
+                const long stop = spec_.points > 0 ? spec_.points : (rl > 0 ? rl : 1000000);
+                if (!c_->send("DATa:STOP " + std::to_string(stop), err)) return false;
+                double xinc = 0, ymult = 0, yoff = 0, yzero = 0;
+                auto num = [&](const char* q, double& v) { std::string a; if (!c_->query(q, a, spec_.timeout_ms, err)) return false; v = std::strtod(a.c_str(), nullptr); return true; };
+                if (!num("WFMOutpre:XINcr?", xinc) || !num("WFMOutpre:YMUlt?", ymult) || !num("WFMOutpre:YOFf?", yoff) || !num("WFMOutpre:YZEro?", yzero)) return false;
+                if (!(xinc > 0.0) || !(ymult != 0.0)) { err = "unexpected waveform scaling from the Tektronix scope (XINcr " + std::to_string(xinc) + ", YMUlt " + std::to_string(ymult) + ")"; return false; }
+                fs = 1.0 / xinc;
+                std::vector<std::uint8_t> raw;
+                if (!c_->query_block("CURVe?", raw, spec_.timeout_ms, err)) return false;
+                ch[k].resize(raw.size() / 2);
+                for (std::size_t i = 0; i < ch[k].size(); ++i) { std::int16_t x; std::memcpy(&x, &raw[2 * i], 2); ch[k][i] = static_cast<float>((static_cast<double>(x) - yoff) * ymult + yzero); }
+            }
+        } else if (spec_.profile == ScopeProfile::Rigol) {
+            std::string r;
+            if (!c_->send(":SINGle", err)) return false;
+            bool stopped = false;
+            const auto t0 = std::chrono::steady_clock::now();
+            while (!stopped && std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() < spec_.timeout_ms) {
+                if (!c_->query(":TRIGger:STATus?", r, spec_.timeout_ms, err)) return false;
+                stopped = r.rfind("STOP", 0) == 0;
+                if (!stopped) std::this_thread::sleep_for(std::chrono::milliseconds(40));
+            }
+            if (!stopped) { err = "the Rigol scope did not finish the single acquisition (no trigger?)"; return false; }
+            for (int k = 0; k < nch; ++k) {
+                if (!c_->send(":WAVeform:SOURce CHANnel" + std::to_string(chans[k]), err)) return false;
+                std::string pre;
+                if (!c_->query(":WAVeform:PREamble?", pre, spec_.timeout_ms, err)) return false;
+                double v[10] = {0};
+                int n = 0;
+                const char* p = pre.c_str();
+                while (n < 10 && *p) { char* e = nullptr; v[n++] = std::strtod(p, &e); if (e == p) break; p = e; while (*p == ',' || *p == ' ') ++p; }
+                if (n < 10 || !(v[4] > 0.0)) { err = "unexpected :WAVeform:PREamble? reply: " + pre; return false; }
+                fs = 1.0 / v[4];
+                std::vector<std::uint8_t> raw;
+                if (!c_->query_block(":WAVeform:DATA?", raw, spec_.timeout_ms, err)) return false;
+                const bool word = (static_cast<int>(v[0]) == 1);
+                const std::size_t cnt = word ? raw.size() / 2 : raw.size();
+                ch[k].resize(cnt);
+                for (std::size_t i = 0; i < cnt; ++i) {
+                    double rv;
+                    if (word) { std::uint16_t x; std::memcpy(&x, &raw[2 * i], 2); rv = x; } else rv = static_cast<double>(raw[i]);
+                    ch[k][i] = static_cast<float>((rv - v[8] - v[9]) * v[7]);   // Rigol: (value - YORigin - YREFerence) * YINCrement
+                }
+            }
+        } else if (spec_.profile == ScopeProfile::Keysight) {
             std::string cmd = ":DIGitize CHANnel" + std::to_string(chans[0]);
             if (nch == 2) cmd += ",CHANnel" + std::to_string(chans[1]);
             if (!c_->send(cmd, err)) return false;

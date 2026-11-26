@@ -18,7 +18,7 @@ namespace sigan::live {
 
 class MockScope {
 public:
-    explicit MockScope(int scenario = 0, int pulses = 16) : scenario_(scenario), pulses_(pulses) {}
+    explicit MockScope(int scenario = 0, int pulses = 16, std::string idn = "SIGAN,MOCKSCOPE,0,1.0") : scenario_(scenario), pulses_(pulses), idn_(std::move(idn)) {}
     ~MockScope() { stop(); }
 
     // returns the TCP port (pass 0 for any free port); false on failure
@@ -82,6 +82,7 @@ private:
     void serve(int fd) {
         std::string buf;
         int src = 1;
+        bool rigol = false;
         const double yinc = 1.0e-5;   // volts per count
         while (run_) {
             pollfd p{fd, POLLIN, 0};
@@ -95,17 +96,29 @@ private:
                 const std::string cmd = lower(buf.substr(0, nl));
                 buf.erase(0, nl + 1);
                 const std::vector<float>& d = (src == 2) ? q_ : i_;
-                if (cmd == "*idn?") send_all(fd, "SIGAN,MOCKSCOPE,0,1.0\n");
+                if (cmd == "*idn?") send_all(fd, idn_ + "\n");
                 else if (cmd == "*opc?") send_all(fd, "1\n");
-                else if (cmd.rfind(":digitize", 0) == 0 || cmd == "single") acquire();
+                else if (cmd.rfind(":digitize", 0) == 0 || cmd == "single" || cmd == "acquire:state run") acquire();
+                else if (cmd == ":single") { rigol = true; acquire(); }
+                else if (cmd == ":trigger:status?") send_all(fd, "STOP\n");
+                else if (cmd.rfind("data:source ch", 0) == 0) src = cmd.back() == '2' ? 2 : 1;
+                else if (cmd == "horizontal:recordlength?") send_all(fd, std::to_string(d.size()) + "\n");
+                else if (cmd == "wfmoutpre:xincr?") { char b[64]; std::snprintf(b, sizeof b, "%.12g\n", 1.0 / fs_); send_all(fd, b); }
+                else if (cmd == "wfmoutpre:ymult?") { char b[64]; std::snprintf(b, sizeof b, "%.12g\n", yinc); send_all(fd, b); }
+                else if (cmd == "wfmoutpre:yoff?" || cmd == "wfmoutpre:yzero?") send_all(fd, "0\n");
+                else if (cmd == "curve?") {
+                    std::vector<std::int16_t> w(d.size());
+                    for (std::size_t j = 0; j < d.size(); ++j) w[j] = static_cast<std::int16_t>(std::lround(std::clamp(d[j] / yinc, -32767.0, 32767.0)));
+                    send_all(fd, block(w.data(), w.size() * 2));
+                }
                 else if (cmd.rfind(":waveform:source", 0) == 0 || cmd.rfind(":waveform:sour", 0) == 0) src = cmd.back() == '2' ? 2 : 1;
                 else if (cmd == ":waveform:preamble?") {
                     char b[200];
-                    std::snprintf(b, sizeof b, "1,0,%zu,1,%.12g,0,0,%.12g,0,0\n", d.size(), 1.0 / fs_, yinc);
+                    std::snprintf(b, sizeof b, "1,0,%zu,1,%.12g,0,0,%.12g,0,%d\n", d.size(), 1.0 / fs_, yinc, rigol ? 32768 : 0);
                     send_all(fd, b);
                 } else if (cmd == ":waveform:data?") {
                     std::vector<std::int16_t> w(d.size());
-                    for (std::size_t j = 0; j < d.size(); ++j) w[j] = static_cast<std::int16_t>(std::lround(std::clamp(d[j] / yinc, -32767.0, 32767.0)));
+                    for (std::size_t j = 0; j < d.size(); ++j) w[j] = static_cast<std::int16_t>(std::lround(std::clamp(d[j] / yinc, -32767.0, 32767.0)) + (rigol ? 32768 : 0));   // Rigol: unsigned counts
                     send_all(fd, block(w.data(), w.size() * 2));
                 } else if (cmd == "acquire:srate?" || cmd == ":acquire:srate?") {
                     char b[64]; std::snprintf(b, sizeof b, "%.12g\n", fs_); send_all(fd, b);
@@ -119,6 +132,7 @@ private:
     }
 
     int scenario_, pulses_;
+    std::string idn_;
     int ls_ = -1;
     std::atomic<bool> run_{false};
     std::thread th_;

@@ -12,7 +12,9 @@ analyzer/include/sigan/          header-only, no Qt
   live/
     transport.hpp TCP client / one-shot listen / fd, pipe, file
     scpi.hpp      SCPI client, IEEE 488.2 definite-length blocks, transcript log
-    source.hpp    Source interface; Sim, Stream, Scope sources
+    source.hpp    Source interface; Sim, Stream, Scope sources (Keysight, R&S, Tektronix, Rigol profiles)
+    devices.hpp   driver list, *IDN? classifier, LAN discovery, rtl_tcp handshake
+    source_spec.hpp factory from a SourceSpec
     mock_scope.hpp loopback SCPI scope for tests
     engine.hpp    LiveEngine (acquisition thread + analysis thread)
     tracker.hpp   multi-target alpha-beta tracker
@@ -46,7 +48,8 @@ Design decisions: slow analysis never blocks acquisition (latest-wins, with a dr
 
 ## Adding an instrument profile
 
-Implement the acquisition steps in `ScopeSource::next` for a new `ScopeProfile` value (arm, wait for completion, read scaling, read data as a definite-length block), add the profile to `LiveDialog`, and add a branch to `MockScope` so the loopback test covers it.
+1. Add the model families to `classify_idn` and a `DriverInfo` entry in `devices.hpp` (this is what the GUI lists).
+2. Implement the acquisition steps in `ScopeSource::next` for a new `ScopeProfile` value (arm, wait for completion, read scaling, read data as a definite-length block), and add the commands to `MockScope` so a loopback test covers it.
 
 ## Tests
 
